@@ -74,7 +74,11 @@ URL base en desarrollo: `http://localhost:3333`. Todas las respuestas son JSON.
 | POST | `/admin/movies` | Crear. Si es `upcoming`, avisa a quien activó "estrenos" |
 | PUT | `/admin/movies/:id` | Editar (incluye `genreIds`) |
 | DELETE | `/admin/movies/:id` | Borrar. Si ya tiene reservas, se archiva |
-| POST | `/admin/movies/import-tmdb` | `{ tmdbId }`. Opcional: requiere `TMDB_API_KEY` en `.env` (sin ella, 503) |
+| GET | `/admin/tmdb/search?q=` | Busca en TMDB; cada resultado trae `tmdbId`, `title`, `releaseDate`, `posterUrl` e `imported` |
+| POST | `/admin/movies/import-tmdb` | `{ tmdbId }`. Crea (201) o actualiza (200) la película con todos sus datos de TMDB |
+| POST | `/admin/tmdb/sync` | `{ pages? }` (1–5). Sincroniza géneros, cartelera, estrenos y funciones; devuelve el resumen |
+
+Las tres rutas de TMDB requieren `TMDB_API_KEY` en `backend/.env`; sin ella responden 503 `TMDB_DISABLED`. Una llave rechazada por TMDB responde 502 `TMDB_UNAUTHORIZED`.
 | POST | `/admin/events` | Crear evento. Avisa a quien activó "eventos" |
 | PUT / DELETE | `/admin/events/:id` | Editar o eliminar |
 | POST | `/admin/showtimes` | `{ movieId, roomId, startsAt, language, price }`. 409 `ROOM_BUSY` si se empalma con otra función (duración + 20 min de limpieza) |
