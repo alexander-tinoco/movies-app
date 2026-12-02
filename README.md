@@ -25,17 +25,21 @@ It's the final project for Unit III of *Desarrollo para Dispositivos Inteligente
 
 ## Screenshots
 
-| Welcome | Now showing | Movie detail | Showtimes |
-|---|---|---|---|
-| ![Welcome](docs/evidence/01-bienvenida.jpg) | ![Home](docs/evidence/03-inicio.jpg) | ![Detail](docs/evidence/04-detalle.jpg) | ![Showtimes](docs/evidence/05-horarios.jpg) |
+Captured from the web build with the live TMDB catalog (Mexico, December 2026).
 
-| Seat map | Confirmation | QR ticket (PLUS 02) | Search |
+| Welcome | Now showing | Movie detail | Cast and TMDB score |
 |---|---|---|---|
-| ![Seats](docs/evidence/06-asientos-seleccion.jpg) | ![Confirmation](docs/evidence/07-confirmacion.jpg) | ![Ticket](docs/evidence/08-boleto-qr.jpg) | ![Search](docs/evidence/09-busqueda.jpg) |
+| ![Welcome](docs/screenshots/01-welcome.jpg) | ![Home](docs/screenshots/02-home.jpg) | ![Detail](docs/screenshots/03-movie-detail.jpg) | ![Cast](docs/screenshots/04-cast.jpg) |
 
-| Events | Cinemas | Admin panel | Ticket validation |
+| Coming soon | Search | Showtimes | Seat map |
 |---|---|---|---|
-| ![Events](docs/evidence/10-proximos-eventos.jpg) | ![Cinemas](docs/evidence/11-cines.jpg) | ![Admin](docs/evidence/13-panel-admin.jpg) | ![Already used](docs/evidence/15-validacion-ya-usado.jpg) |
+| ![Coming soon](docs/screenshots/05-coming-soon.jpg) | ![Search](docs/screenshots/06-search.jpg) | ![Showtimes](docs/screenshots/07-showtimes.jpg) | ![Seats](docs/screenshots/08-seat-map.jpg) |
+
+| My tickets | QR ticket (PLUS 02) | Admin panel | Import from TMDB |
+|---|---|---|---|
+| ![Tickets](docs/screenshots/09-my-tickets.jpg) | ![Ticket](docs/screenshots/10-qr-ticket.jpg) | ![Admin](docs/screenshots/11-admin-panel.jpg) | ![TMDB import](docs/screenshots/12-tmdb-import.jpg) |
+
+More captures, including ticket validation (valid and already used), are in [`docs/evidence`](docs/evidence).
 
 The design system (tokens, components and 20 screens) is in [`docs/design`](docs/design), including a [clickable HTML prototype](docs/design/prototype/prism-prototipo-completo.html).
 
@@ -162,7 +166,8 @@ movies-app/
 ├── docs/
 │   ├── api/               Endpoint reference and Postman collection
 │   ├── design/            Design spec, plan and HTML prototype with screen captures
-│   ├── evidence/          Screenshots of the running app
+│   ├── screenshots/       README screenshots with live TMDB data
+│   ├── evidence/          Course evidence: every flow, including ticket validation
 │   ├── pdf/               The documentation as APA-formatted PDFs
 │   ├── architecture.md    Architecture, TMDB sync, booking and ticket flows
 │   ├── database.md        ER diagram and data dictionary
