@@ -128,7 +128,7 @@ class _AdminScreenState extends State<AdminScreen> {
           children: [
             Expanded(
               child: PrismButton(
-                'Sincronizar TMDB',
+                'Sincronizar',
                 kind: BtnKind.secondary,
                 icon: CupertinoIcons.arrow_2_circlepath,
                 loading: _syncing,
@@ -172,7 +172,7 @@ class _AdminScreenState extends State<AdminScreen> {
               leading: SizedBox(
                 width: 40,
                 height: 60,
-                child: PosterArt(palette: m.artPalette, seed: m.id, radius: 8),
+                child: PosterArt(palette: m.artPalette, imageUrl: m.posterUrl, seed: m.id, radius: 8),
               ),
               title: m.title,
               subtitle: '${_statusLabel(m.status)} · ${m.classification} · ${duration(m.durationMinutes)}',
