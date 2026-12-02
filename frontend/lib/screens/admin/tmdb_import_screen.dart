@@ -52,61 +52,103 @@ class _TmdbImportScreenState extends State<TmdbImportScreen> {
 
   @override
   Widget build(BuildContext context) => PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (didPop, _) {
-          if (!didPop) Navigator.of(context).pop(_changed);
-        },
-        child: Scaffold(
-          appBar: AppBar(title: const Text('Importar de TMDB')),
-          body: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-              child: TextField(
-                autofocus: true,
-                decoration: const InputDecoration(hintText: 'Título de la película', prefixIcon: Icon(CupertinoIcons.search)),
-                onChanged: (v) {
-                  _debounce?.cancel();
-                  _debounce = Timer(const Duration(milliseconds: 400), () => setState(() => _q = v.trim()));
-                },
+    canPop: false,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop) Navigator.of(context).pop(_changed);
+    },
+    child: Scaffold(
+      appBar: AppBar(title: const Text('Importar de TMDB')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: TextField(
+              autofocus: true,
+              decoration: const InputDecoration(
+                hintText: 'Título de la película',
+                prefixIcon: Icon(CupertinoIcons.search),
               ),
+              onChanged: (v) {
+                _debounce?.cancel();
+                _debounce = Timer(const Duration(milliseconds: 400), () => setState(() => _q = v.trim()));
+              },
             ),
-            Expanded(
-              child: _q.length < 2
-                  ? const EmptyState(icon: CupertinoIcons.film, title: 'Busca en TMDB', message: 'Escribe al menos 2 letras para buscar en The Movie Database.')
-                  : Loader<List<Map<String, dynamic>>>(
-                      key: ValueKey(_q),
-                      load: _search,
-                      loading: const ListSkeleton(height: 90),
-                      isEmpty: (l) => l.isEmpty,
-                      empty: const EmptyState(icon: CupertinoIcons.film, title: 'Sin resultados', message: 'TMDB no encontró películas con ese título.'),
-                      builder: (_, list, _) => ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
-                        itemCount: list.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 10),
-                        itemBuilder: (_, i) {
-                          final m = list[i];
-                          final imported = m['imported'] == true;
-                          return Card2(
-                            padding: const EdgeInsets.all(10),
-                            child: Row(children: [
-                              SizedBox(width: 48, height: 72, child: PosterArt(imageUrl: m['posterUrl'] as String?, seed: m['tmdbId'] as int, radius: 10)),
+          ),
+          Expanded(
+            child: _q.length < 2
+                ? const EmptyState(
+                    icon: CupertinoIcons.film,
+                    title: 'Busca en TMDB',
+                    message: 'Escribe al menos 2 letras para buscar en The Movie Database.',
+                  )
+                : Loader<List<Map<String, dynamic>>>(
+                    key: ValueKey(_q),
+                    load: _search,
+                    loading: const ListSkeleton(height: 90),
+                    isEmpty: (l) => l.isEmpty,
+                    empty: const EmptyState(
+                      icon: CupertinoIcons.film,
+                      title: 'Sin resultados',
+                      message: 'TMDB no encontró películas con ese título.',
+                    ),
+                    builder: (_, list, _) => ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+                      itemCount: list.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (_, i) {
+                        final m = list[i];
+                        final imported = m['imported'] == true;
+                        return Card2(
+                          padding: const EdgeInsets.all(10),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 48,
+                                height: 72,
+                                child: PosterArt(
+                                  imageUrl: m['posterUrl'] as String?,
+                                  seed: m['tmdbId'] as int,
+                                  radius: 10,
+                                ),
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Text(m['title'] as String, style: T.headline, maxLines: 2, overflow: TextOverflow.ellipsis),
-                                  Text((m['releaseDate'] as String?)?.substring(0, 4) ?? 'Sin fecha', style: T.caption),
-                                ]),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      m['title'] as String,
+                                      style: T.headline,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    Text(
+                                      (m['releaseDate'] as String?)?.substring(0, 4) ?? 'Sin fecha',
+                                      style: T.caption,
+                                    ),
+                                  ],
+                                ),
                               ),
                               imported
-                                  ? const Padding(padding: EdgeInsets.all(12), child: Icon(CupertinoIcons.checkmark_alt_circle_fill, color: P.success))
-                                  : PrismButton('Importar', expand: false, loading: _busy.contains(m['tmdbId']), onPressed: () => _import(m)),
-                            ]),
-                          );
-                        },
-                      ),
+                                  ? const Padding(
+                                      padding: EdgeInsets.all(12),
+                                      child: Icon(CupertinoIcons.checkmark_alt_circle_fill, color: P.success),
+                                    )
+                                  : PrismButton(
+                                      'Importar',
+                                      expand: false,
+                                      loading: _busy.contains(m['tmdbId']),
+                                      onPressed: () => _import(m),
+                                    ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
-            ),
-          ]),
-        ),
-      );
+                  ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

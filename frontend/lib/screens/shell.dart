@@ -29,12 +29,12 @@ class _ShellState extends State<Shell> {
   ];
 
   Widget _page(int i) => switch (i) {
-        0 => const HomeScreen(),
-        1 => const SearchScreen(),
-        2 => const TicketsScreen(),
-        3 => const FavoritesScreen(),
-        _ => const ProfileScreen(),
-      };
+    0 => const HomeScreen(),
+    1 => const SearchScreen(),
+    2 => const TicketsScreen(),
+    3 => const FavoritesScreen(),
+    _ => const ProfileScreen(),
+  };
 
   void _select(int i) {
     if (i == _index) {
@@ -83,11 +83,21 @@ class _ShellState extends State<Shell> {
                       child: InkResponse(
                         onTap: () => _select(i),
                         radius: 36,
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Icon(active ? t.$2 : t.$1, size: 22, color: active ? P.accent : P.label2),
-                          const SizedBox(height: 3),
-                          Text(t.$3, style: T.caption.copyWith(fontSize: 10.5, color: active ? P.accent : P.label2, fontWeight: active ? FontWeight.w600 : FontWeight.w500)),
-                        ]),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(active ? t.$2 : t.$1, size: 22, color: active ? P.accent : P.label2),
+                            const SizedBox(height: 3),
+                            Text(
+                              t.$3,
+                              style: T.caption.copyWith(
+                                fontSize: 10.5,
+                                color: active ? P.accent : P.label2,
+                                fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   );

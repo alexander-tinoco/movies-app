@@ -35,9 +35,19 @@ void main() {
 
   testWidgets('EmptyState muestra título y acción', (tester) async {
     var tapped = false;
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(body: EmptyState(icon: Icons.favorite, title: 'Sin favoritos', message: 'Nada aquí', action: 'Explorar', onAction: () => tapped = true)),
-    ));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: EmptyState(
+            icon: Icons.favorite,
+            title: 'Sin favoritos',
+            message: 'Nada aquí',
+            action: 'Explorar',
+            onAction: () => tapped = true,
+          ),
+        ),
+      ),
+    );
     expect(find.text('Sin favoritos'), findsOneWidget);
     await tester.tap(find.text('Explorar'));
     expect(tapped, isTrue);

@@ -24,10 +24,14 @@ class P {
 /// Escala tipográfica (Inter).
 class T {
   static TextStyle get _base => GoogleFonts.inter(color: P.label);
-  static TextStyle get display => _base.copyWith(fontSize: 48, height: 52 / 48, fontWeight: FontWeight.w700, letterSpacing: -1.2);
-  static TextStyle get largeTitle => _base.copyWith(fontSize: 34, height: 38 / 34, fontWeight: FontWeight.w700, letterSpacing: -0.85);
-  static TextStyle get title => _base.copyWith(fontSize: 28, height: 34 / 28, fontWeight: FontWeight.w600, letterSpacing: -0.6);
-  static TextStyle get title3 => _base.copyWith(fontSize: 20, height: 25 / 20, fontWeight: FontWeight.w600, letterSpacing: -0.3);
+  static TextStyle get display =>
+      _base.copyWith(fontSize: 48, height: 52 / 48, fontWeight: FontWeight.w700, letterSpacing: -1.2);
+  static TextStyle get largeTitle =>
+      _base.copyWith(fontSize: 34, height: 38 / 34, fontWeight: FontWeight.w700, letterSpacing: -0.85);
+  static TextStyle get title =>
+      _base.copyWith(fontSize: 28, height: 34 / 28, fontWeight: FontWeight.w600, letterSpacing: -0.6);
+  static TextStyle get title3 =>
+      _base.copyWith(fontSize: 20, height: 25 / 20, fontWeight: FontWeight.w600, letterSpacing: -0.3);
   static TextStyle get headline => _base.copyWith(fontSize: 17, height: 22 / 17, fontWeight: FontWeight.w600);
   static TextStyle get body => _base.copyWith(fontSize: 17, height: 24 / 17);
   static TextStyle get callout => _base.copyWith(fontSize: 15, height: 20 / 15, fontWeight: FontWeight.w500);
@@ -64,11 +68,26 @@ ThemeData prismTheme() {
       fillColor: P.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       hintStyle: T.body.copyWith(color: P.label2),
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(P.rSm), borderSide: const BorderSide(color: P.separator)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(P.rSm), borderSide: const BorderSide(color: P.separator)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(P.rSm), borderSide: const BorderSide(color: P.accent, width: 2)),
-      errorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(P.rSm), borderSide: const BorderSide(color: P.error)),
-      focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(P.rSm), borderSide: const BorderSide(color: P.error, width: 2)),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(P.rSm),
+        borderSide: const BorderSide(color: P.separator),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(P.rSm),
+        borderSide: const BorderSide(color: P.separator),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(P.rSm),
+        borderSide: const BorderSide(color: P.accent, width: 2),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(P.rSm),
+        borderSide: const BorderSide(color: P.error),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(P.rSm),
+        borderSide: const BorderSide(color: P.error, width: 2),
+      ),
       errorStyle: T.caption.copyWith(color: P.error),
     ),
     snackBarTheme: SnackBarThemeData(

@@ -41,10 +41,10 @@ class Api {
   void Function()? onUnauthorized;
 
   Map<String, String> get _headers => {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+    if (token != null) 'Authorization': 'Bearer $token',
+  };
 
   Uri _uri(String path, [Map<String, Object?>? query]) {
     final q = <String, String>{};

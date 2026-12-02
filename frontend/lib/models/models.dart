@@ -14,29 +14,29 @@ class Genre {
 
 class Movie {
   Movie.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        title = j['title'] as String,
-        synopsis = (j['synopsis'] ?? '') as String,
-        classification = (j['classification'] ?? '') as String,
-        durationMinutes = (j['durationMinutes'] ?? 0) as int,
-        releaseDate = j['releaseDate'] == null ? null : DateTime.parse(j['releaseDate'] as String),
-        posterUrl = j['posterUrl'] as String?,
-        backdropUrl = j['backdropUrl'] as String?,
-        originalTitle = j['originalTitle'] as String?,
-        tagline = j['tagline'] as String?,
-        director = j['director'] as String?,
-        cast = ((j['cast'] ?? []) as List).map((c) => CastMember.fromJson(c as Map<String, dynamic>)).toList(),
-        tmdbVote = _n(j['tmdbVote']).toDouble(),
-        tmdbId = j['tmdbId'] as int?,
-        trailerUrl = j['trailerUrl'] as String?,
-        artPalette = j['artPalette'] as String?,
-        ratingAvg = _n(j['ratingAvg']).toDouble(),
-        ratingsCount = (j['ratingsCount'] ?? 0) as int,
-        status = (j['status'] ?? 'now_showing') as String,
-        genres = ((j['genres'] ?? []) as List).map((g) => Genre.fromJson(g as Map<String, dynamic>)).toList(),
-        daysUntilRelease = j['daysUntilRelease'] as int?,
-        isFavorite = j['isFavorite'] as bool?,
-        myReview = j['myReview'] == null ? null : Review.fromJson(j['myReview'] as Map<String, dynamic>);
+    : id = j['id'] as int,
+      title = j['title'] as String,
+      synopsis = (j['synopsis'] ?? '') as String,
+      classification = (j['classification'] ?? '') as String,
+      durationMinutes = (j['durationMinutes'] ?? 0) as int,
+      releaseDate = j['releaseDate'] == null ? null : DateTime.parse(j['releaseDate'] as String),
+      posterUrl = j['posterUrl'] as String?,
+      backdropUrl = j['backdropUrl'] as String?,
+      originalTitle = j['originalTitle'] as String?,
+      tagline = j['tagline'] as String?,
+      director = j['director'] as String?,
+      cast = ((j['cast'] ?? []) as List).map((c) => CastMember.fromJson(c as Map<String, dynamic>)).toList(),
+      tmdbVote = _n(j['tmdbVote']).toDouble(),
+      tmdbId = j['tmdbId'] as int?,
+      trailerUrl = j['trailerUrl'] as String?,
+      artPalette = j['artPalette'] as String?,
+      ratingAvg = _n(j['ratingAvg']).toDouble(),
+      ratingsCount = (j['ratingsCount'] ?? 0) as int,
+      status = (j['status'] ?? 'now_showing') as String,
+      genres = ((j['genres'] ?? []) as List).map((g) => Genre.fromJson(g as Map<String, dynamic>)).toList(),
+      daysUntilRelease = j['daysUntilRelease'] as int?,
+      isFavorite = j['isFavorite'] as bool?,
+      myReview = j['myReview'] == null ? null : Review.fromJson(j['myReview'] as Map<String, dynamic>);
 
   final int id;
   final String title;
@@ -68,9 +68,9 @@ class Movie {
 
 class CastMember {
   CastMember.fromJson(Map<String, dynamic> j)
-      : name = j['name'] as String,
-        character = j['character'] as String?,
-        profileUrl = j['profileUrl'] as String?;
+    : name = j['name'] as String,
+      character = j['character'] as String?,
+      profileUrl = j['profileUrl'] as String?;
   final String name;
   final String? character;
   final String? profileUrl;
@@ -78,13 +78,13 @@ class CastMember {
 
 class Review {
   Review.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        userId = j['userId'] as int,
-        movieId = j['movieId'] as int,
-        rating = j['rating'] as int,
-        comment = j['comment'] as String,
-        author = (j['user'] as Map?)?['fullName'] as String?,
-        createdAt = _d(j['createdAt']);
+    : id = j['id'] as int,
+      userId = j['userId'] as int,
+      movieId = j['movieId'] as int,
+      rating = j['rating'] as int,
+      comment = j['comment'] as String,
+      author = (j['user'] as Map?)?['fullName'] as String?,
+      createdAt = _d(j['createdAt']);
   final int id;
   final int userId;
   final int movieId;
@@ -96,13 +96,13 @@ class Review {
 
 class Room {
   Room.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        cinemaId = j['cinemaId'] as int,
-        name = j['name'] as String,
-        format = j['format'] as String,
-        rowsCount = j['rowsCount'] as int,
-        seatsPerRow = j['seatsPerRow'] as int,
-        cinema = j['cinema'] == null ? null : Cinema.fromJson(j['cinema'] as Map<String, dynamic>);
+    : id = j['id'] as int,
+      cinemaId = j['cinemaId'] as int,
+      name = j['name'] as String,
+      format = j['format'] as String,
+      rowsCount = j['rowsCount'] as int,
+      seatsPerRow = j['seatsPerRow'] as int,
+      cinema = j['cinema'] == null ? null : Cinema.fromJson(j['cinema'] as Map<String, dynamic>);
   final int id;
   final int cinemaId;
   final String name;
@@ -115,13 +115,13 @@ class Room {
 
 class Cinema {
   Cinema.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        name = j['name'] as String,
-        address = j['address'] as String,
-        city = j['city'] as String,
-        latitude = _n(j['latitude']).toDouble(),
-        longitude = _n(j['longitude']).toDouble(),
-        rooms = ((j['rooms'] ?? []) as List).map((r) => Room.fromJson(r as Map<String, dynamic>)).toList();
+    : id = j['id'] as int,
+      name = j['name'] as String,
+      address = j['address'] as String,
+      city = j['city'] as String,
+      latitude = _n(j['latitude']).toDouble(),
+      longitude = _n(j['longitude']).toDouble(),
+      rooms = ((j['rooms'] ?? []) as List).map((r) => Room.fromJson(r as Map<String, dynamic>)).toList();
   final int id;
   final String name;
   final String address;
@@ -133,16 +133,16 @@ class Cinema {
 
 class Showtime {
   Showtime.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        movieId = j['movieId'] as int,
-        roomId = j['roomId'] as int,
-        startsAt = _d(j['startsAt']),
-        language = j['language'] as String,
-        price = _n(j['price']),
-        availableSeats = j['availableSeats'] as int?,
-        capacity = j['capacity'] as int?,
-        movie = j['movie'] == null ? null : Movie.fromJson(j['movie'] as Map<String, dynamic>),
-        room = j['room'] == null ? null : Room.fromJson(j['room'] as Map<String, dynamic>);
+    : id = j['id'] as int,
+      movieId = j['movieId'] as int,
+      roomId = j['roomId'] as int,
+      startsAt = _d(j['startsAt']),
+      language = j['language'] as String,
+      price = _n(j['price']),
+      availableSeats = j['availableSeats'] as int?,
+      capacity = j['capacity'] as int?,
+      movie = j['movie'] == null ? null : Movie.fromJson(j['movie'] as Map<String, dynamic>),
+      room = j['room'] == null ? null : Room.fromJson(j['room'] as Map<String, dynamic>);
   final int id;
   final int movieId;
   final int roomId;
@@ -158,12 +158,12 @@ class Showtime {
 
 class SeatInfo {
   SeatInfo.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        row = j['row'] as String,
-        number = j['number'] as int,
-        label = j['label'] as String,
-        type = j['type'] as String,
-        taken = j['status'] == 'taken';
+    : id = j['id'] as int,
+      row = j['row'] as String,
+      number = j['number'] as int,
+      label = j['label'] as String,
+      type = j['type'] as String,
+      taken = j['status'] == 'taken';
   final int id;
   final String row;
   final int number;
@@ -175,10 +175,10 @@ class SeatInfo {
 
 class SeatMap {
   SeatMap.fromJson(Map<String, dynamic> j)
-      : price = _n(j['price']),
-        rows = j['rows'] as int,
-        seatsPerRow = j['seatsPerRow'] as int,
-        seats = (j['seats'] as List).map((s) => SeatInfo.fromJson(s as Map<String, dynamic>)).toList();
+    : price = _n(j['price']),
+      rows = j['rows'] as int,
+      seatsPerRow = j['seatsPerRow'] as int,
+      seats = (j['seats'] as List).map((s) => SeatInfo.fromJson(s as Map<String, dynamic>)).toList();
   final num price;
   final int rows;
   final int seatsPerRow;
@@ -187,19 +187,19 @@ class SeatMap {
 
 class Reservation {
   Reservation.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        code = j['code'] as String,
-        status = j['status'] as String,
-        seatsCount = j['seatsCount'] as int,
-        total = _n(j['total']),
-        createdAt = _d(j['createdAt']),
-        showtime = Showtime.fromJson(j['showtime'] as Map<String, dynamic>),
-        seatLabels = ((j['seats'] ?? []) as List)
-            .map((s) => (s as Map)['seat'])
-            .whereType<Map>()
-            .map((s) => '${s['rowLabel']}${s['number']}')
-            .toList(),
-        ticketStatus = (j['ticket'] as Map?)?['status'] as String?;
+    : id = j['id'] as int,
+      code = j['code'] as String,
+      status = j['status'] as String,
+      seatsCount = j['seatsCount'] as int,
+      total = _n(j['total']),
+      createdAt = _d(j['createdAt']),
+      showtime = Showtime.fromJson(j['showtime'] as Map<String, dynamic>),
+      seatLabels = ((j['seats'] ?? []) as List)
+          .map((s) => (s as Map<String, dynamic>)['seat'])
+          .whereType<Map<String, dynamic>>()
+          .map((s) => '${s['rowLabel']}${s['number']}')
+          .toList(),
+      ticketStatus = (j['ticket'] as Map?)?['status'] as String?;
   final int id;
   final String code;
   final String status;
@@ -215,19 +215,19 @@ class Reservation {
 
 class TicketPass {
   TicketPass.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        status = j['status'] as String,
-        usedAt = _dn(j['usedAt']),
-        qrPayload = j['qrPayload'] as String,
-        code = j['code'] as String,
-        movie = Movie.fromJson(j['movie'] as Map<String, dynamic>),
-        startsAt = _d(j['startsAt']),
-        language = j['language'] as String,
-        cinema = j['cinema'] as String,
-        room = j['room'] as String,
-        format = j['format'] as String,
-        seats = (j['seats'] as List).cast<String>(),
-        total = _n(j['total']);
+    : id = j['id'] as int,
+      status = j['status'] as String,
+      usedAt = _dn(j['usedAt']),
+      qrPayload = j['qrPayload'] as String,
+      code = j['code'] as String,
+      movie = Movie.fromJson(j['movie'] as Map<String, dynamic>),
+      startsAt = _d(j['startsAt']),
+      language = j['language'] as String,
+      cinema = j['cinema'] as String,
+      room = j['room'] as String,
+      format = j['format'] as String,
+      seats = (j['seats'] as List).cast<String>(),
+      total = _n(j['total']);
   final int id;
   final String status;
   final DateTime? usedAt;
@@ -245,19 +245,20 @@ class TicketPass {
 
 class EventItem {
   EventItem.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        title = j['title'] as String,
-        type = j['type'] as String,
-        description = j['description'] as String,
-        startsAt = _d(j['startsAt']),
-        endsAt = _dn(j['endsAt']),
-        artPalette = j['artPalette'] as String?,
-        imageUrl = (j['imageUrl'] ?? (j['movie'] as Map?)?['backdropUrl'] ?? (j['movie'] as Map?)?['posterUrl']) as String?,
-        capacity = j['capacity'] as int?,
-        cinemaId = j['cinemaId'] as int?,
-        movieId = j['movieId'] as int?,
-        cinema = (j['cinema'] as Map?)?['name'] as String?,
-        movie = (j['movie'] as Map?)?['title'] as String?;
+    : id = j['id'] as int,
+      title = j['title'] as String,
+      type = j['type'] as String,
+      description = j['description'] as String,
+      startsAt = _d(j['startsAt']),
+      endsAt = _dn(j['endsAt']),
+      artPalette = j['artPalette'] as String?,
+      imageUrl =
+          (j['imageUrl'] ?? (j['movie'] as Map?)?['backdropUrl'] ?? (j['movie'] as Map?)?['posterUrl']) as String?,
+      capacity = j['capacity'] as int?,
+      cinemaId = j['cinemaId'] as int?,
+      movieId = j['movieId'] as int?,
+      cinema = (j['cinema'] as Map?)?['name'] as String?,
+      movie = (j['movie'] as Map?)?['title'] as String?;
   final int id;
   final String title;
   final String type;
@@ -283,13 +284,13 @@ class EventItem {
 
 class NotificationItem {
   NotificationItem.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        type = j['type'] as String,
-        title = j['title'] as String,
-        body = j['body'] as String,
-        data = (j['data'] as Map?)?.cast<String, dynamic>(),
-        readAt = _dn(j['readAt']),
-        createdAt = _d(j['createdAt']);
+    : id = j['id'] as int,
+      type = j['type'] as String,
+      title = j['title'] as String,
+      body = j['body'] as String,
+      data = (j['data'] as Map?)?.cast<String, dynamic>(),
+      readAt = _dn(j['readAt']),
+      createdAt = _d(j['createdAt']);
   final int id;
   final String type;
   final String title;
@@ -301,10 +302,10 @@ class NotificationItem {
 
 class AppUser {
   AppUser.fromJson(Map<String, dynamic> j)
-      : id = j['id'] as int,
-        fullName = j['fullName'] as String,
-        email = j['email'] as String,
-        role = j['role'] as String;
+    : id = j['id'] as int,
+      fullName = j['fullName'] as String,
+      email = j['email'] as String,
+      role = j['role'] as String;
   final int id;
   final String fullName;
   final String email;
@@ -322,8 +323,8 @@ class Paged<T> {
   final int total;
   final int lastPage;
   static Paged<Movie> movies(dynamic json) => Paged(
-        ((json['data'] ?? []) as List).map((m) => Movie.fromJson(m as Map<String, dynamic>)).toList(),
-        (json['meta']?['total'] ?? 0) as int,
-        (json['meta']?['lastPage'] ?? 1) as int,
-      );
+    ((json['data'] ?? []) as List).map((m) => Movie.fromJson(m as Map<String, dynamic>)).toList(),
+    (json['meta']?['total'] ?? 0) as int,
+    (json['meta']?['lastPage'] ?? 1) as int,
+  );
 }

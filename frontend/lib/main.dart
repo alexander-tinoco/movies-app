@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -14,7 +16,7 @@ Future<void> main() async {
   await initializeDateFormatting('es_MX');
   final state = AppState();
   runApp(ChangeNotifierProvider.value(value: state, child: const PrismApp()));
-  state.bootstrap();
+  unawaited(state.bootstrap());
 }
 
 class PrismApp extends StatelessWidget {
@@ -22,14 +24,14 @@ class PrismApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Prism',
-        debugShowCheckedModeBanner: false,
-        theme: prismTheme(),
-        locale: const Locale('es', 'MX'),
-        supportedLocales: const [Locale('es', 'MX'), Locale('en')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const _Root(),
-      );
+    title: 'Prism',
+    debugShowCheckedModeBanner: false,
+    theme: prismTheme(),
+    locale: const Locale('es', 'MX'),
+    supportedLocales: const [Locale('es', 'MX'), Locale('en')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: const _Root(),
+  );
 }
 
 class _Root extends StatelessWidget {

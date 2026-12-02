@@ -51,12 +51,9 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> register(String name, String email, String password, List<int> genreIds) async {
-    await _saveSession(await api.post('/auth/register', {
-      'fullName': name,
-      'email': email,
-      'password': password,
-      'genreIds': genreIds,
-    }));
+    await _saveSession(
+      await api.post('/auth/register', {'fullName': name, 'email': email, 'password': password, 'genreIds': genreIds}),
+    );
   }
 
   Future<void> logout() async {
@@ -134,7 +131,9 @@ class AppState extends ChangeNotifier {
 
   // ── Usuario ─────────────────────────────────────────────
   Future<List<Movie>> favorites() async {
-    final list = ((await api.get('/favorites'))['data'] as List).map((m) => Movie.fromJson(m as Map<String, dynamic>)).toList();
+    final list = ((await api.get('/favorites'))['data'] as List)
+        .map((m) => Movie.fromJson(m as Map<String, dynamic>))
+        .toList();
     favoriteIds
       ..clear()
       ..addAll(list.map((m) => m.id));

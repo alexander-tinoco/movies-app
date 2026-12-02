@@ -27,20 +27,24 @@ class UpcomingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Próximos estrenos')),
-        body: Loader<Paged<Movie>>(
-          load: context.read<AppState>().upcoming,
-          loading: const ListSkeleton(height: 220),
-          isEmpty: (p) => p.items.isEmpty,
-          empty: const EmptyState(icon: CupertinoIcons.calendar, title: 'Sin estrenos', message: 'Pronto anunciaremos nuevas películas.'),
-          builder: (_, page, _) => ListView.separated(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, tabBarSpace),
-            itemCount: page.items.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 16),
-            itemBuilder: (_, i) => _UpcomingCard(movie: page.items[i]),
-          ),
-        ),
-      );
+    appBar: AppBar(title: const Text('Próximos estrenos')),
+    body: Loader<Paged<Movie>>(
+      load: context.read<AppState>().upcoming,
+      loading: const ListSkeleton(height: 220),
+      isEmpty: (p) => p.items.isEmpty,
+      empty: const EmptyState(
+        icon: CupertinoIcons.calendar,
+        title: 'Sin estrenos',
+        message: 'Pronto anunciaremos nuevas películas.',
+      ),
+      builder: (_, page, _) => ListView.separated(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, tabBarSpace),
+        itemCount: page.items.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 16),
+        itemBuilder: (_, i) => _UpcomingCard(movie: page.items[i]),
+      ),
+    ),
+  );
 }
 
 class _UpcomingCard extends StatelessWidget {
@@ -49,39 +53,57 @@ class _UpcomingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: () => Navigator.of(context, rootNavigator: true).push(route(MovieDetailScreen(movieId: movie.id, preview: movie))),
-        child: SizedBox(
-          height: 240,
-          child: PosterArt(
-            palette: movie.artPalette,
-            imageUrl: movie.backdropUrl ?? movie.posterUrl,
-            seed: movie.id,
-            radius: P.rLg,
-            child: Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.55)]),
-              ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Glass(
-                  clear: true,
-                  radius: 12,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  child: Text(movie.releaseDate == null ? 'Próximamente' : 'Estreno · ${dayLong(movie.releaseDate!)}', style: T.caption.copyWith(color: Colors.white, fontWeight: FontWeight.w600)),
-                ),
-                const Spacer(),
-                Text(movie.title, style: T.title.copyWith(color: Colors.white)),
-                const SizedBox(height: 10),
-                Row(children: [
-                  if (movie.releaseDate != null) Expanded(child: Countdown(target: movie.releaseDate!)),
-                  if (movie.trailerUrl != null)
-                    GlassIconButton(icon: CupertinoIcons.play_fill, clear: true, semantic: 'Ver tráiler', onTap: () => openTrailer(context, movie.trailerUrl)),
-                ]),
-              ]),
+    onTap: () =>
+        Navigator.of(context, rootNavigator: true).push(route(MovieDetailScreen(movieId: movie.id, preview: movie))),
+    child: SizedBox(
+      height: 240,
+      child: PosterArt(
+        palette: movie.artPalette,
+        imageUrl: movie.backdropUrl ?? movie.posterUrl,
+        seed: movie.id,
+        radius: P.rLg,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.black.withValues(alpha: 0), Colors.black.withValues(alpha: 0.55)],
             ),
           ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Glass(
+                clear: true,
+                radius: 12,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Text(
+                  movie.releaseDate == null ? 'Próximamente' : 'Estreno · ${dayLong(movie.releaseDate!)}',
+                  style: T.caption.copyWith(color: Colors.white, fontWeight: FontWeight.w600),
+                ),
+              ),
+              const Spacer(),
+              Text(movie.title, style: T.title.copyWith(color: Colors.white)),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  if (movie.releaseDate != null) Expanded(child: Countdown(target: movie.releaseDate!)),
+                  if (movie.trailerUrl != null)
+                    GlassIconButton(
+                      icon: CupertinoIcons.play_fill,
+                      clear: true,
+                      semantic: 'Ver tráiler',
+                      onTap: () => openTrailer(context, movie.trailerUrl),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Cuenta regresiva en vivo (días, horas, minutos, segundos) hasta la medianoche del estreno.
@@ -120,20 +142,28 @@ class _CountdownState extends State<Countdown> {
   Widget build(BuildContext context) {
     final color = widget.dark ? Colors.white : P.label;
     Widget unit(int v, String l) => Padding(
-          padding: const EdgeInsets.only(right: 14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(v.toString().padLeft(2, '0'), style: T.title3.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()])),
-            Text(l, style: T.caption.copyWith(color: color.withValues(alpha: 0.75), fontSize: 11)),
-          ]),
-        );
+      padding: const EdgeInsets.only(right: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            v.toString().padLeft(2, '0'),
+            style: T.title3.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+          Text(l, style: T.caption.copyWith(color: color.withValues(alpha: 0.75), fontSize: 11)),
+        ],
+      ),
+    );
     return Semantics(
       label: 'Faltan ${_left.inDays} días',
-      child: Row(children: [
-        unit(_left.inDays, 'días'),
-        unit(_left.inHours % 24, 'horas'),
-        unit(_left.inMinutes % 60, 'min'),
-        unit(_left.inSeconds % 60, 'seg'),
-      ]),
+      child: Row(
+        children: [
+          unit(_left.inDays, 'días'),
+          unit(_left.inHours % 24, 'horas'),
+          unit(_left.inMinutes % 60, 'min'),
+          unit(_left.inSeconds % 60, 'seg'),
+        ],
+      ),
     );
   }
 }
@@ -151,35 +181,45 @@ class _EventsScreenState extends State<EventsScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Eventos')),
-        body: Column(children: [
-          SizedBox(
-            height: 48,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.fromLTRB(20, 4, 20, 4), children: [
+    appBar: AppBar(title: const Text('Eventos')),
+    body: Column(
+      children: [
+        SizedBox(
+          height: 48,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+            children: [
               GenreChip('Todos', selected: _type == null, onTap: () => setState(() => _type = null)),
               for (final e in EventItem.typeLabels.entries) ...[
                 const SizedBox(width: 8),
                 GenreChip(e.value, selected: _type == e.key, onTap: () => setState(() => _type = e.key)),
               ],
-            ]),
+            ],
           ),
-          Expanded(
-            child: Loader<List<EventItem>>(
-              key: ValueKey(_type),
-              load: () => context.read<AppState>().events(type: _type),
-              loading: const ListSkeleton(height: 170),
-              isEmpty: (l) => l.isEmpty,
-              empty: const EmptyState(icon: CupertinoIcons.sparkles, title: 'Sin eventos', message: 'No hay eventos de este tipo por ahora.'),
-              builder: (_, list, _) => ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, tabBarSpace),
-                itemCount: list.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 14),
-                itemBuilder: (_, i) => EventCard(event: list[i]),
-              ),
+        ),
+        Expanded(
+          child: Loader<List<EventItem>>(
+            key: ValueKey(_type),
+            load: () => context.read<AppState>().events(type: _type),
+            loading: const ListSkeleton(height: 170),
+            isEmpty: (l) => l.isEmpty,
+            empty: const EmptyState(
+              icon: CupertinoIcons.sparkles,
+              title: 'Sin eventos',
+              message: 'No hay eventos de este tipo por ahora.',
+            ),
+            builder: (_, list, _) => ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, tabBarSpace),
+              itemCount: list.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 14),
+              itemBuilder: (_, i) => EventCard(event: list[i]),
             ),
           ),
-        ]),
-      );
+        ),
+      ],
+    ),
+  );
 }
 
 class EventCard extends StatelessWidget {
@@ -189,35 +229,52 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: compact ? 170 : 200,
-        child: PosterArt(
-          palette: event.artPalette,
-          imageUrl: event.imageUrl,
-          seed: event.id,
-          radius: 24,
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            color: Colors.black.withValues(alpha: 0.35),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Glass(
-                clear: true,
-                radius: 10,
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                child: Text(event.typeLabel.toUpperCase(), style: T.overline.copyWith(color: Colors.white)),
+    height: compact ? 170 : 200,
+    child: PosterArt(
+      palette: event.artPalette,
+      imageUrl: event.imageUrl,
+      seed: event.id,
+      radius: 24,
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        color: Colors.black.withValues(alpha: 0.35),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Glass(
+              clear: true,
+              radius: 10,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              child: Text(event.typeLabel.toUpperCase(), style: T.overline.copyWith(color: Colors.white)),
+            ),
+            const Spacer(),
+            Text(
+              event.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: T.title3.copyWith(color: Colors.white),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${dateTimeLong(event.startsAt)}${event.cinema != null ? ' · ${event.cinema}' : ''}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: T.caption.copyWith(color: Colors.white.withValues(alpha: 0.85)),
+            ),
+            if (!compact) ...[
+              const SizedBox(height: 6),
+              Text(
+                event.description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: T.caption.copyWith(color: Colors.white.withValues(alpha: 0.85)),
               ),
-              const Spacer(),
-              Text(event.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title3.copyWith(color: Colors.white)),
-              const SizedBox(height: 4),
-              Text('${dateTimeLong(event.startsAt)}${event.cinema != null ? ' · ${event.cinema}' : ''}',
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: Colors.white.withValues(alpha: 0.85))),
-              if (!compact) ...[
-                const SizedBox(height: 6),
-                Text(event.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: Colors.white.withValues(alpha: 0.85))),
-              ],
-            ]),
-          ),
+            ],
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 // ── Cines con ubicación simulada ──────────────────────────
@@ -232,49 +289,69 @@ class CinemasScreen extends StatelessWidget {
     const r = 6371.0;
     double rad(double d) => d * math.pi / 180;
     final dLat = rad(lat - userLat), dLng = rad(lng - userLng);
-    final a = math.pow(math.sin(dLat / 2), 2) + math.cos(rad(userLat)) * math.cos(rad(lat)) * math.pow(math.sin(dLng / 2), 2);
+    final a =
+        math.pow(math.sin(dLat / 2), 2) + math.cos(rad(userLat)) * math.cos(rad(lat)) * math.pow(math.sin(dLng / 2), 2);
     return r * 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Cines y salas')),
-        body: Loader<List<Cinema>>(
-          load: context.read<AppState>().cinemas,
-          loading: const ListSkeleton(height: 140),
-          builder: (_, cinemas, _) {
-            final sorted = [...cinemas]..sort((a, b) => distanceKm(a.latitude, a.longitude).compareTo(distanceKm(b.latitude, b.longitude)));
-            return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, tabBarSpace), children: [
-              _SimulatedMap(cinemas: sorted),
-              const SizedBox(height: 8),
-              Text('Ubicación simulada: centro de Durango', style: T.caption, textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              for (final c in sorted) ...[
-                Card2(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Expanded(child: Text(c.name, style: T.headline)),
-                      Text('${distanceKm(c.latitude, c.longitude).toStringAsFixed(1)} km', style: T.callout.copyWith(color: P.accent)),
-                    ]),
+    appBar: AppBar(title: const Text('Cines y salas')),
+    body: Loader<List<Cinema>>(
+      load: context.read<AppState>().cinemas,
+      loading: const ListSkeleton(height: 140),
+      builder: (_, cinemas, _) {
+        final sorted = [...cinemas]
+          ..sort((a, b) => distanceKm(a.latitude, a.longitude).compareTo(distanceKm(b.latitude, b.longitude)));
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, tabBarSpace),
+          children: [
+            _SimulatedMap(cinemas: sorted),
+            const SizedBox(height: 8),
+            Text('Ubicación simulada: centro de Durango', style: T.caption, textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            for (final c in sorted) ...[
+              Card2(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(child: Text(c.name, style: T.headline)),
+                        Text(
+                          '${distanceKm(c.latitude, c.longitude).toStringAsFixed(1)} km',
+                          style: T.callout.copyWith(color: P.accent),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 4),
                     Text('${c.address}, ${c.city}', style: T.caption),
                     const SizedBox(height: 12),
-                    Wrap(spacing: 6, runSpacing: 6, children: [
-                      for (final r in c.rooms)
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(color: P.bg, borderRadius: BorderRadius.circular(10)),
-                          child: Text('${r.name} · ${r.format} · ${r.capacity}', style: T.caption.copyWith(color: P.label)),
-                        ),
-                    ]),
-                  ]),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final r in c.rooms)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(color: P.bg, borderRadius: BorderRadius.circular(10)),
+                            child: Text(
+                              '${r.name} · ${r.format} · ${r.capacity}',
+                              style: T.caption.copyWith(color: P.label),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-              ],
-            ]);
-          },
-        ),
-      );
+              ),
+              const SizedBox(height: 12),
+            ],
+          ],
+        );
+      },
+    ),
+  );
 }
 
 class _SimulatedMap extends StatelessWidget {
@@ -283,34 +360,68 @@ class _SimulatedMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: AspectRatio(
-          aspectRatio: 1.4,
-          child: LayoutBuilder(builder: (context, box) {
-            const minLat = 24.015, maxLat = 24.052, minLng = -104.678, maxLng = -104.640;
-            Offset pos(double lat, double lng) => Offset(
-                  (lng - minLng) / (maxLng - minLng) * box.maxWidth,
-                  (1 - (lat - minLat) / (maxLat - minLat)) * box.maxHeight,
-                );
-            final me = pos(CinemasScreen.userLat, CinemasScreen.userLng);
-            return Stack(children: [
+    borderRadius: BorderRadius.circular(24),
+    child: AspectRatio(
+      aspectRatio: 1.4,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          const minLat = 24.015, maxLat = 24.052, minLng = -104.678, maxLng = -104.640;
+          Offset pos(double lat, double lng) => Offset(
+            (lng - minLng) / (maxLng - minLng) * box.maxWidth,
+            (1 - (lat - minLat) / (maxLat - minLat)) * box.maxHeight,
+          );
+          final me = pos(CinemasScreen.userLat, CinemasScreen.userLng);
+          return Stack(
+            children: [
               Positioned.fill(child: CustomPaint(painter: _MapPainter())),
-              Positioned(left: me.dx - 9, top: me.dy - 9, child: Container(width: 18, height: 18, decoration: BoxDecoration(color: const Color(0xFF0A84FF), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 3), boxShadow: P.softShadow))),
+              Positioned(
+                left: me.dx - 9,
+                top: me.dy - 9,
+                child: Container(
+                  width: 18,
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0A84FF),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 3),
+                    boxShadow: P.softShadow,
+                  ),
+                ),
+              ),
               for (final c in cinemas)
                 Positioned(
                   left: pos(c.latitude, c.longitude).dx - 60,
                   top: pos(c.latitude, c.longitude).dy - 40,
                   width: 120,
-                  child: Column(children: [
-                    Glass(radius: 10, padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), child: Text(c.name, style: T.caption.copyWith(color: P.label, fontWeight: FontWeight.w600))),
-                    const SizedBox(height: 4),
-                    Container(width: 14, height: 14, decoration: BoxDecoration(color: P.graphite, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 2))),
-                  ]),
+                  child: Column(
+                    children: [
+                      Glass(
+                        radius: 10,
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        child: Text(
+                          c.name,
+                          style: T.caption.copyWith(color: P.label, fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: 14,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          color: P.graphite,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: Colors.white, width: 2),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-            ]);
-          }),
-        ),
-      );
+            ],
+          );
+        },
+      ),
+    ),
+  );
 }
 
 class _MapPainter extends CustomPainter {
@@ -318,7 +429,13 @@ class _MapPainter extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     canvas.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFE9EEF0));
     final park = Paint()..color = const Color(0xFFD5E8D4);
-    canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(s.width * .62, s.height * .1, s.width * .22, s.height * .25), const Radius.circular(18)), park);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(s.width * .62, s.height * .1, s.width * .22, s.height * .25),
+        const Radius.circular(18),
+      ),
+      park,
+    );
     final road = Paint()
       ..color = Colors.white
       ..strokeWidth = 10
