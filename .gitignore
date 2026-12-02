@@ -1,0 +1,8 @@
+# Secretos y entornos locales
+.env
+.env.*
+!.env.example
+# SO / editores
+.DS_Store
+.idea/
+.vscode/

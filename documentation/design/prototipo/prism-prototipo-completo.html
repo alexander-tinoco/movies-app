@@ -1,0 +1,524 @@
+<title>Prism Prototipo Completo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: galería de teléfonos 393×852 agrupados por flujo; misma identidad que el archivo de Figma (vidrio + neutros). Página clara por decisión: replica el lienzo de diseño. */
+:root{
+  --bg:#F5F5F7; --surface:#FFFFFF; --label:#1D1D1F; --label2:#6E6E73; --sep:#D2D2D7;
+  --graphite:#2C2C2E; --accent:#8E7CFF; --accent-soft:rgba(142,124,255,.14); --success:#34C759; --success-soft:rgba(52,199,89,.14);
+  --error:#FF3B30; --error-soft:rgba(255,59,48,.12); --canvas:#E6E6EB; --ink-dark:#000000;
+  --glass:rgba(255,255,255,.62); --glass-line:rgba(255,255,255,.55);
+  --font:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r-sm:12px; --r-md:20px; --r-lg:28px; --r-pill:44px;
+  --orbita:linear-gradient(127deg,#F59E6B 0%,#8C7DFF 55%,#1F2952 100%);
+  --neon:linear-gradient(127deg,#FF59B3 0%,#7333D9 55%,#1A0F40 100%);
+  --marea:linear-gradient(127deg,#5CC7CC 0%,#296B9E 55%,#0F1F3D 100%);
+  --lumbre:linear-gradient(127deg,#FFD673 0%,#FF855C 55%,#99334D 100%);
+  --km:linear-gradient(127deg,#FF5C4D 0%,#8C1F29 55%,#1F1F24 100%);
+  --sal:linear-gradient(127deg,#EBD9BD 0%,#9E8066 55%,#382E29 100%);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--label);font-family:var(--font);-webkit-font-smoothing:antialiased;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+.page{max-width:1500px;margin:0 auto;display:grid;gap:56px}
+header.top{display:grid;gap:10px;max-width:760px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--label2)}
+h1{font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lead{font-size:18px;line-height:1.5;color:var(--label2);margin:0;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.legend span{font-size:13px;padding:6px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--sep)}
+section.flow{display:grid;gap:22px}
+section.flow>h2{font-size:32px;letter-spacing:-.03em;margin:0}
+section.flow>p{margin:-14px 0 0;color:var(--label2);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+figure{margin:0;display:grid;gap:12px}
+figcaption{font-size:13px;font-weight:600;color:var(--label2)}
+.zoom{zoom:.82}
+.shot{width:322px;height:auto;aspect-ratio:393/852;border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);display:block;background:var(--bg)}
+.sheet-img{width:100%;max-width:1000px;height:auto;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.08);display:block;background:var(--surface)}
+.src{font-size:12px;font-weight:600;padding:3px 9px;border-radius:10px;background:var(--surface);border:1px solid var(--sep);color:var(--label2);justify-self:start}
+@media (max-width:480px){.shot{width:100%;max-width:322px}}
+@media (max-width:480px){.zoom{zoom:.8}.row{gap:24px}}
+
+/* ---------- Phone ---------- */
+.phone{width:393px;height:852px;border-radius:48px;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 30px 70px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);font-size:17px}
+.phone.dark{background:var(--ink-dark);color:#fff}
+.phone.target{outline:3px solid var(--accent);outline-offset:6px;transition:outline-color .6s}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 44px;font-weight:600;font-size:16px;z-index:5}
+.status .bars{display:flex;gap:6px;align-items:center}
+.status .sig{display:flex;gap:2px;align-items:flex-end}.status .sig i{width:3px;background:currentColor;border-radius:1px}
+.status .bat{width:26px;height:12px;border:1px solid currentColor;opacity:.9;border-radius:4px;padding:1px}.status .bat b{display:block;width:75%;height:100%;background:currentColor;border-radius:2px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#000;z-index:6}
+.dark .home{background:#fff}
+.scroll{position:absolute;inset:0;overflow:hidden;padding:0 24px}
+.glass{background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.glass-clear{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff}
+.navc{position:absolute;top:44px;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;z-index:4}
+.navc .t{font-weight:600}
+.circle{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:inherit;background:rgba(255,255,255,.75)}
+.navl{padding-top:92px;display:flex;justify-content:space-between;align-items:center}
+.navl h3{font-size:34px;line-height:40px;letter-spacing:-.85px;margin:0}
+.circle.g{width:44px;height:44px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.f{fill:currentColor;stroke:none}
+.over{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--label2)}
+.cap{font-size:13px;color:var(--label2);line-height:18px}
+.card{background:var(--surface);border-radius:24px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.hrow{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;border:0;font:600 17px/1 var(--font);cursor:pointer;width:100%;letter-spacing:-.2px}
+.btn.primary{background:var(--graphite);color:#fff}
+.btn.secondary{background:var(--surface);color:var(--label);border:1px solid var(--sep)}
+.btn.white{background:#fff;color:var(--label)}
+.btn:focus-visible,.circle:focus-visible,.chip:focus-visible,.seat:focus-visible,.date:focus-visible,.show:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;padding:8px 16px;border-radius:18px;border:1px solid var(--sep);background:var(--surface);font:500 15px var(--font);color:var(--label);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--graphite);border-color:var(--graphite);color:#fff}
+.poster{border-radius:20px;position:relative;overflow:hidden;flex:none;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.poster::before{content:"";position:absolute;width:95%;aspect-ratio:1;left:25%;top:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.poster .pt{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font-weight:700;letter-spacing:-.5px;line-height:1.08}
+.poster .rt{position:absolute;top:8px;left:8px;font-size:11px;font-weight:600;padding:3px 7px;border-radius:10px;display:flex;gap:3px;align-items:center}
+.tabbar{position:absolute;left:16px;right:16px;bottom:26px;height:68px;border-radius:34px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;z-index:4}
+.tab{width:66px;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;background:none;border:0;color:var(--label);font-family:var(--font);cursor:pointer}
+.tab.on{background:rgba(255,255,255,.92);color:var(--accent);font-weight:600}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:32px 20px}
+.empty .ic{width:72px;height:72px;border-radius:24px;background:var(--surface);display:grid;place-items:center;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.empty .ic svg{width:32px;height:32px}
+.empty h4{font-size:28px;line-height:34px;letter-spacing:-.6px;margin:0;font-weight:600}
+.empty p{margin:0;color:var(--label2);line-height:24px;max-width:300px}
+.empty .btn{width:auto;padding:0 24px}
+.kv{display:flex;justify-content:space-between;font-size:15px}.kv span:first-child{color:var(--label2)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Horarios */
+.dates{display:flex;gap:8px}
+.date{width:62px;height:68px;border-radius:20px;background:var(--surface);border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font);cursor:pointer;color:var(--label)}
+.date small{font-size:13px;color:var(--label2)}.date b{font-size:22px;font-weight:600}
+.date.on{background:var(--graphite);color:#fff}.date.on small{color:rgba(255,255,255,.7)}
+.show{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:12px 16px;border:1.5px solid transparent;cursor:pointer;width:100%;font-family:var(--font);color:var(--label);text-align:left}
+.show.on{border-color:var(--accent)}
+.show .h{font-size:24px;font-weight:600;letter-spacing:-.5px}
+.show .price{padding:6px 12px;border-radius:14px;background:var(--bg);font-weight:500;font-size:15px}
+.show.out{opacity:.5;cursor:not-allowed}
+
+/* Asientos */
+.screen-arc{height:30px;margin:0 46px;border-top:4px solid var(--accent);border-radius:50% 50% 0 0/100% 100% 0 0;filter:drop-shadow(0 10px 12px rgba(142,124,255,.45))}
+.seatmap{display:flex;flex-direction:column;gap:7px;align-items:center}
+.srow{display:flex;gap:5px;align-items:center}
+.srow .l{width:14px;font-size:13px;color:var(--label2)}
+.seat{width:26px;height:24px;border-radius:9px 9px 4px 4px;border:1.5px solid var(--sep);background:var(--surface);display:grid;place-items:center;padding:0;cursor:pointer;color:#fff}
+.seat svg{width:14px;height:14px}
+.seat.taken{background:var(--sep);border-color:var(--sep);color:var(--label2);cursor:not-allowed}
+.seat.acc{border-color:var(--accent);color:var(--accent)}
+.seat.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.aisle{width:10px}
+.sheet{position:absolute;left:16px;right:16px;bottom:24px;border-radius:32px;padding:20px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.78);z-index:4}
+
+/* Boleto PLUS */
+.pass{border-radius:32px;overflow:hidden;position:relative;background:#121218}
+.pass .top{height:190px;background:var(--orbita);position:relative;filter:saturate(1.1)}
+.pass .top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(18,18,24,1))}
+.pass .body{padding:0 22px 22px;margin-top:-70px;position:relative;display:grid;gap:16px}
+.pass .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+.pass .grid small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pass .grid b{font-size:16px;font-weight:600}
+.perf{height:20px;position:relative;margin:0 -22px}
+.perf::before{content:"";position:absolute;left:22px;right:22px;top:50%;border-top:2px dashed rgba(255,255,255,.18)}
+.perf i{position:absolute;top:0;width:20px;height:20px;border-radius:50%;background:var(--ink-dark)}.perf i:first-child{left:-10px}.perf i:last-child{right:-10px}
+.qr{background:#fff;border-radius:20px;padding:14px;width:176px;height:176px;margin:0 auto}
+.qr canvas{width:148px;height:148px;display:block;image-rendering:pixelated}
+.cam{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,#2b2b33,#050507)}
+.viewfinder{position:absolute;left:66px;top:200px;width:260px;height:260px}
+.viewfinder i{position:absolute;width:56px;height:56px;border:4px solid #fff;opacity:.9}
+.viewfinder i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:22px 0 0 0}
+.viewfinder i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 22px 0 0}
+.viewfinder i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 22px}
+.viewfinder i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 22px 0}
+.viewfinder .mini{position:absolute;inset:44px;background:#fff;border-radius:14px;padding:12px;opacity:.92}
+.viewfinder .mini canvas{width:100%;height:100%;image-rendering:pixelated}
+.scanline{position:absolute;left:20px;right:20px;top:50%;height:2px;background:var(--accent);box-shadow:0 0 18px 4px rgba(142,124,255,.6)}
+@media (prefers-reduced-motion:no-preference){.scanline{animation:scan 2.4s ease-in-out infinite alternate}@keyframes scan{from{top:18%}to{top:82%}}}
+.result{position:absolute;left:16px;right:16px;bottom:24px;border-radius:32px;padding:22px;display:grid;gap:12px;background:rgba(255,255,255,.86);color:var(--label);z-index:4}
+.badge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.badge svg{width:30px;height:30px}
+
+/* Admin */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--surface);border-radius:20px;padding:14px;display:grid;gap:4px}
+.kpi b{font-size:26px;letter-spacing:-.6px}
+.seg{display:flex;background:rgba(118,118,128,.12);border-radius:12px;padding:2px}
+.seg button{flex:1;border:0;background:none;font:500 13px var(--font);padding:7px 0;border-radius:10px;cursor:pointer;color:var(--label)}
+.seg button.on{background:var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.1);font-weight:600}
+.trow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bg)}
+.trow:last-child{border-bottom:0}
+.pillst{font-size:12px;font-weight:600;padding:4px 9px;border-radius:10px}
+.fab{position:absolute;right:16px;bottom:120px;height:52px;border-radius:26px;padding:0 20px;display:flex;align-items:center;gap:8px;font-weight:600;z-index:4;border:0;cursor:pointer;font-family:var(--font);color:var(--label)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:70px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--accent-soft)}
+.bars i.hi{background:var(--accent)}
+
+/* Reseñas / perfil */
+.dist{display:grid;gap:5px;flex:1}
+.dist div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--label2)}
+.dist i{height:6px;border-radius:3px;background:var(--sep);flex:1;position:relative;overflow:hidden}
+.dist i b{position:absolute;inset:0 auto 0 0;background:var(--graphite);border-radius:3px}
+.stars{display:flex;gap:4px;color:var(--accent)}
+.stars button{background:none;border:0;padding:0;cursor:pointer;color:var(--sep)}
+.stars button.on{color:var(--accent)}
+.stars svg{width:28px;height:28px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff;flex:none}
+textarea{width:100%;border:1px solid var(--sep);border-radius:14px;padding:12px 14px;font:400 15px/1.4 var(--font);resize:none;height:76px;color:var(--label);background:var(--bg)}
+.toggle{width:51px;height:31px;border-radius:16px;background:var(--sep);position:relative;border:0;cursor:pointer;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:left .2s}
+.toggle[aria-checked="true"]{background:var(--success)}.toggle[aria-checked="true"]::after{left:22px}
+.menu .trow{padding:14px 0}
+.noti{display:flex;gap:12px;padding:14px;border-radius:24px;align-items:flex-start}
+.noti .b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;margin-top:6px}
+footer{color:var(--label2);font-size:13px;max-width:70ch;line-height:1.5}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 7v2M14 11v2M14 15v2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.5C1.6 8.4 3.6 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.4 0 5.4 3.4 4 6.5C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .6-4.6 4.1 1.3 5.9L12 16.2l-5.3 3 1.3-5.9-4.6-4.1 6-.6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-acc" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5h14M12 8.5V14M8.5 21l3.5-7 3.5 7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+</svg>
+
+<div class="page">
+  <header class="top">
+    <span class="eyebrow">Prism · MOVIES APP · Prototipo navegable</span>
+    <h1>Prototipo completo</h1>
+    <p class="lead">Las 24 pantallas de MOVIES APP. Identidad y pantallas 01–11 son capturas del archivo de Figma; 12–24 son interactivas: los botones navegan, los asientos se pueden elegir y el total se recalcula.</p>
+    <div class="legend"><span>Vidrio solo en controles flotantes</span><span>Datos simulados</span><span>Sin pagos reales</span></div>
+  </header>
+
+
+  <section class="flow" aria-labelledby="f0"><h2 id="f0">00 · Identidad y sistema de diseño</h2><p>Portada, fundamentos (color, tipografía, radios, vidrio) y componentes. Capturas de Figma.</p>
+  <div class="row" style="gap:28px">
+    <figure style="flex:1 1 480px;min-width:0"><figcaption>Portada</figcaption><img class="sheet-img" src="capturas/00-portada.png" alt="Portada de Prism: título Prism. Cine, sin ruido y logo de vidrio" loading="lazy"></figure>
+    <figure style="flex:1 1 420px;min-width:0"><figcaption>Fundamentos</figcaption><img class="sheet-img" src="capturas/00-fundamentos.png" alt="Paleta de color, escala tipográfica, radios y materiales de vidrio" loading="lazy"></figure>
+    <figure style="flex:1 1 460px;min-width:0"><figcaption>Componentes</figcaption><img class="sheet-img" src="capturas/00-componentes.png" alt="Íconos, botones, chips, asientos, campos, tab bar, barra de navegación, pósters y estados" loading="lazy"></figure>
+  </div></section>
+
+  <section class="flow" aria-labelledby="f1"><h2 id="f1">01 · Acceso</h2><p>Bienvenida, inicio de sesión y registro con validación. <span class="src">Captura de Figma</span></p>
+  <div class="row"><figure><figcaption>01 Bienvenida</figcaption><img class="shot" src="capturas/01-bienvenida.png" alt="Bienvenida con pósters en abanico, logo y botones Crear cuenta y Ya tengo cuenta" loading="lazy"></figure><figure><figcaption>02 Login</figcaption><img class="shot" src="capturas/02-login.png" alt="Inicio de sesión con correo y contraseña" loading="lazy"></figure><figure><figcaption>03 Registro</figcaption><img class="shot" src="capturas/03-registro.png" alt="Registro con error de contraseña y géneros favoritos" loading="lazy"></figure></div></section>
+
+  <section class="flow" aria-labelledby="f2"><h2 id="f2">02 · Descubrir</h2><p>Cartelera, estado de carga, búsqueda con filtros, sin resultados y detalle. <span class="src">Captura de Figma</span></p>
+  <div class="row"><figure><figcaption>04 Inicio</figcaption><img class="shot" src="capturas/04-inicio.png" alt="Cartelera con película destacada y tab bar de vidrio" loading="lazy"></figure><figure><figcaption>05 Inicio · Cargando</figcaption><img class="shot" src="capturas/05-inicio-cargando.png" alt="Skeletons de carga" loading="lazy"></figure><figure><figcaption>06 Búsqueda</figcaption><img class="shot" src="capturas/06-busqueda.png" alt="Búsqueda por título, año y género con resultados" loading="lazy"></figure><figure><figcaption>07 Búsqueda · Sin resultados</figcaption><img class="shot" src="capturas/07-sin-resultados.png" alt="Estado vacío de búsqueda" loading="lazy"></figure><figure><figcaption>08 Detalle</figcaption><img class="shot" src="capturas/08-detalle.png" alt="Detalle oscuro de Órbita con sinopsis, tráiler y reseña" loading="lazy"></figure></div></section>
+
+  <section class="flow" aria-labelledby="f3"><h2 id="f3">03 · Estrenos, eventos y cines</h2><p>Cuenta regresiva de estrenos, eventos especiales y sucursales simuladas. <span class="src">Captura de Figma</span></p>
+  <div class="row"><figure><figcaption>09 Estrenos</figcaption><img class="shot" src="capturas/09-estrenos.png" alt="Próximos estrenos con cuenta regresiva" loading="lazy"></figure><figure><figcaption>10 Eventos</figcaption><img class="shot" src="capturas/10-eventos.png" alt="Maratones, premieres y festivales" loading="lazy"></figure><figure><figcaption>11 Cines y salas</figcaption><img class="shot" src="capturas/11-cines.png" alt="Mapa simulado y lista de sucursales" loading="lazy"></figure></div></section>
+
+  <!-- ================= RESERVA ================= -->
+  <section class="flow" aria-labelledby="f4"><h2 id="f4">04 · Reserva</h2><p>Horarios → asientos → confirmación. Toca otra función o asientos libres. <span class="src">Interactivo</span></p>
+  <div class="row">
+    <figure><figcaption>12 Horarios</figcaption><div class="zoom"><div class="phone" id="s12">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc glass"><button class="circle" aria-label="Atrás"><svg class="i"><use href="#i-back"/></svg></button><span class="t">Horarios</span><span style="width:40px"></span></div>
+      <div class="scroll"><div class="stack" style="padding-top:116px">
+        <div class="card hrow"><div class="poster" style="width:64px;height:96px;background:var(--orbita);border-radius:14px"></div>
+          <div class="stack" style="gap:4px"><b style="font-size:22px;letter-spacing:-.5px">Órbita</b><span class="cap">A · 2 h 11 · Ciencia ficción</span><span class="hrow" style="gap:4px;color:var(--accent);font-weight:500;font-size:15px"><svg class="i" style="width:14px;height:14px"><use href="#i-pin"/></svg>Prism Centro ▾</span></div></div>
+        <div class="dates" role="group" aria-label="Fecha" data-single>
+          <button class="date on"><small>Hoy</small><b>2</b></button><button class="date"><small>Mié</small><b>3</b></button><button class="date"><small>Jue</small><b>4</b></button><button class="date"><small>Vie</small><b>5</b></button><button class="date"><small>Sáb</small><b>6</b></button>
+        </div>
+        <span class="over">2D · Doblada</span>
+        <div class="stack" style="gap:10px" data-single>
+          <button class="show" data-go="s13"><span style="flex:1"><span class="h num">16:10</span><br><span class="cap">Sala 2 · 2D</span></span><span class="price num">$85</span><svg class="i" style="color:var(--label2)"><use href="#i-next"/></svg></button>
+          <button class="show on" data-go="s13"><span style="flex:1"><span class="h num">19:30</span><br><span class="cap">Sala 4 · 2D · 46 libres</span></span><span class="price num">$85</span><svg class="i" style="color:var(--label2)"><use href="#i-next"/></svg></button>
+          <button class="show out" disabled aria-disabled="true"><span style="flex:1"><span class="h num">22:05</span><br><span class="cap">Sala 4 · 2D · Agotada</span></span><span class="price num">$75</span></button>
+        </div>
+        <span class="over">3D · Subtitulada</span>
+        <button class="show" data-go="s13"><span style="flex:1"><span class="h num">17:45</span><br><span class="cap">Sala 7 · VIP · 3D</span></span><span class="price num">$160</span><svg class="i" style="color:var(--label2)"><use href="#i-next"/></svg></button>
+      </div></div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>13 Selección de asientos (interactiva)</figcaption><div class="zoom"><div class="phone" id="s13">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc glass"><button class="circle" data-go="s12" aria-label="Atrás"><svg class="i"><use href="#i-back"/></svg></button><span class="t">Elige tus asientos</span><span style="width:40px"></span></div>
+      <div class="scroll"><div class="stack" style="padding-top:112px;gap:10px">
+        <p class="cap" style="text-align:center;margin:0">Órbita · Hoy 19:30 · Sala 4 · Prism Centro</p>
+        <div class="screen-arc" aria-hidden="true"></div>
+        <p class="over" style="text-align:center;margin:-18px 0 6px">Pantalla</p>
+        <div class="seatmap" id="seatmap" aria-label="Mapa de asientos"></div>
+        <div class="hrow" style="justify-content:center;gap:14px;margin-top:10px;font-size:13px;color:var(--label2)">
+          <span class="hrow" style="gap:6px"><span class="seat" style="width:20px;height:18px"></span>Libre</span>
+          <span class="hrow" style="gap:6px"><span class="seat sel" style="width:20px;height:18px"><svg class="i" style="width:11px;height:11px"><use href="#i-check"/></svg></span>Tuyo</span>
+          <span class="hrow" style="gap:6px"><span class="seat taken" style="width:20px;height:18px"><svg class="i" style="width:10px;height:10px"><use href="#i-close"/></svg></span>Ocupado</span>
+          <span class="hrow" style="gap:6px"><span class="seat acc" style="width:20px;height:18px"><svg class="i" style="width:11px;height:11px"><use href="#i-acc"/></svg></span>Accesible</span>
+        </div>
+      </div></div>
+      <div class="sheet glass">
+        <div class="hrow between"><div><b id="seat-count">2 asientos · F5, F6</b><br><span class="cap">Precio simulado · sin pagos reales</span></div><b class="num" id="seat-total" style="font-size:28px;letter-spacing:-.6px">$170</b></div>
+        <button class="btn primary" id="confirm-btn" data-go="s14">Confirmar reserva</button>
+      </div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>14 Confirmación</figcaption><div class="zoom"><div class="phone" id="s14">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="stack" style="padding-top:92px;align-items:center;gap:12px">
+        <div class="badge" style="width:88px;height:88px;border-radius:44px;background:var(--success-soft);color:var(--success)"><svg class="i" style="width:44px;height:44px"><use href="#i-check"/></svg></div>
+        <h4 style="font-size:30px;letter-spacing:-.75px;margin:0">¡Reserva confirmada!</h4>
+        <p class="cap" style="text-align:center;max-width:300px;font-size:15px;line-height:22px;margin:0">Te dejamos un aviso en la app. Presenta tu boleto en la entrada.</p>
+        <div class="card stack" style="width:100%;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.08);margin-top:6px">
+          <div class="hrow"><div class="poster" style="width:52px;height:78px;background:var(--orbita);border-radius:12px"></div><div><b>Órbita</b><br><span class="cap">2D · Doblada</span></div></div>
+          <hr style="border:0;border-top:1px solid var(--sep);margin:0">
+          <div class="kv"><span>Cine</span><span>Prism Centro</span></div>
+          <div class="kv"><span>Sala</span><span>Sala 4</span></div>
+          <div class="kv"><span>Fecha</span><span>Hoy, 2 dic</span></div>
+          <div class="kv"><span>Hora</span><span class="num">19:30</span></div>
+          <div class="kv"><span>Asientos</span><span id="conf-seats">F5, F6</span></div>
+          <div class="kv"><span>Total</span><b class="num" id="conf-total">$170 (simulado)</b></div>
+          <div class="hrow between" style="background:var(--bg);border-radius:14px;padding:10px 14px"><span class="cap">Código</span><b style="letter-spacing:1.5px">PRS-8K2D-41</b></div>
+        </div>
+      </div></div>
+      <div class="stack" style="position:absolute;left:24px;right:24px;bottom:36px;gap:12px">
+        <button class="btn primary" data-go="s22"><svg class="i"><use href="#i-qr"/></svg>Ver boleto</button>
+        <button class="btn secondary">Volver al inicio</button>
+      </div>
+      <div class="home"></div>
+    </div></div></figure>
+  </div></section>
+
+  <!-- ================= CUENTA ================= -->
+  <section class="flow" aria-labelledby="f5"><h2 id="f5">05 · Cuenta</h2><p>Favoritos, reseñas, perfil, avisos y estados de vacío y error.</p>
+  <div class="row">
+    <figure><figcaption>15 Favoritos</figcaption><div class="zoom"><div class="phone" id="s15">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="navl"><h3>Favoritos</h3><span class="cap">4 películas</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 25px;margin-top:18px">
+          <div class="stack" style="gap:8px"><div class="poster" style="height:240px;background:var(--orbita)"><span class="rt glass-clear"><svg class="i f" style="width:11px;height:11px"><use href="#i-star"/></svg>8.8</span><span class="circle glass" style="position:absolute;right:8px;top:8px;width:34px;height:34px;color:var(--error)"><svg class="i f" style="width:17px;height:17px"><use href="#i-heart"/></svg></span><span class="pt" style="font-size:22px">Órbita</span></div><b>Órbita</b><span class="cap" style="margin-top:-6px">A · 2 h 11 · Ciencia ficción</span></div>
+          <div class="stack" style="gap:8px"><div class="poster" style="height:240px;background:var(--marea)"><span class="rt glass-clear"><svg class="i f" style="width:11px;height:11px"><use href="#i-star"/></svg>8.4</span><span class="circle glass" style="position:absolute;right:8px;top:8px;width:34px;height:34px;color:var(--error)"><svg class="i f" style="width:17px;height:17px"><use href="#i-heart"/></svg></span><span class="pt" style="font-size:22px">Marea Alta</span></div><b>Marea Alta</b><span class="cap" style="margin-top:-6px">B · 2 h 04 · Drama</span></div>
+          <div class="stack" style="gap:8px"><div class="poster" style="height:240px;background:var(--lumbre)"><span class="rt glass-clear"><svg class="i f" style="width:11px;height:11px"><use href="#i-star"/></svg>8.1</span><span class="circle glass" style="position:absolute;right:8px;top:8px;width:34px;height:34px;color:var(--error)"><svg class="i f" style="width:17px;height:17px"><use href="#i-heart"/></svg></span><span class="pt" style="font-size:22px">Lumbre</span></div><b>Lumbre</b></div>
+          <div class="stack" style="gap:8px"><div class="poster" style="height:240px;background:var(--sal)"><span class="pt" style="font-size:22px">Sal y Ceniza</span></div><b>Sal y Ceniza</b></div>
+        </div></div>
+      <nav class="tabbar glass" aria-label="Navegación principal"><button class="tab"><svg class="i"><use href="#i-home"/></svg>Inicio</button><button class="tab"><svg class="i"><use href="#i-search"/></svg>Buscar</button><button class="tab" data-go="s22"><svg class="i"><use href="#i-ticket"/></svg>Boletos</button><button class="tab on" aria-current="page"><svg class="i"><use href="#i-heart"/></svg>Favoritos</button><button class="tab" data-go="s18"><svg class="i"><use href="#i-person"/></svg>Perfil</button></nav>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>16 Favoritos · Vacío</figcaption><div class="zoom"><div class="phone" id="s16">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="navl"><h3>Favoritos</h3></div>
+        <div class="empty" style="margin-top:120px"><div class="ic" style="color:var(--label2)"><svg class="i"><use href="#i-heart"/></svg></div><h4>Aún no hay favoritos</h4><p>Toca el corazón en cualquier película para guardarla aquí.</p><button class="btn primary">Explorar cartelera</button></div></div>
+      <nav class="tabbar glass" aria-label="Navegación principal"><button class="tab"><svg class="i"><use href="#i-home"/></svg>Inicio</button><button class="tab"><svg class="i"><use href="#i-search"/></svg>Buscar</button><button class="tab"><svg class="i"><use href="#i-ticket"/></svg>Boletos</button><button class="tab on" aria-current="page"><svg class="i"><use href="#i-heart"/></svg>Favoritos</button><button class="tab"><svg class="i"><use href="#i-person"/></svg>Perfil</button></nav>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>17 Reseñas (interactiva)</figcaption><div class="zoom"><div class="phone" id="s17">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc glass"><button class="circle" aria-label="Atrás"><svg class="i"><use href="#i-back"/></svg></button><span class="t">Reseñas · Órbita</span><span style="width:40px"></span></div>
+      <div class="scroll"><div class="stack" style="padding-top:116px">
+        <div class="card hrow" style="gap:18px"><div style="text-align:center"><b class="num" style="font-size:44px;letter-spacing:-1.5px">8.8</b><br><span class="cap">1,284 reseñas</span></div>
+          <div class="dist"><div>5<i><b style="width:72%"></b></i></div><div>4<i><b style="width:18%"></b></i></div><div>3<i><b style="width:6%"></b></i></div><div>2<i><b style="width:3%"></b></i></div><div>1<i><b style="width:1%"></b></i></div></div></div>
+        <div class="card stack" style="gap:10px"><b>Escribe tu reseña</b>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Calificación"></div>
+          <label class="cap" for="review-text">Tu opinión (mín. 10 caracteres)</label>
+          <textarea id="review-text">Visualmente impresionante, el sonido en sala 4 es otra cosa.</textarea>
+          <button class="btn primary" style="height:44px">Publicar reseña</button></div>
+        <div class="stack" style="gap:10px">
+          <div class="card hrow" style="align-items:flex-start"><span class="avatar" style="background:var(--accent)">MR</span><div class="stack" style="gap:4px"><span class="hrow" style="gap:8px"><b style="font-size:15px">Mariana R.</b><span style="color:var(--accent);font-size:12px">★★★★★</span><span class="cap">hace 2 h</span></span><span style="font-size:15px;line-height:21px">Silenciosa y enorme. El último acto me dejó sin aire.</span></div></div>
+          <div class="card hrow" style="align-items:flex-start"><span class="avatar" style="background:var(--graphite)">JL</span><div class="stack" style="gap:4px"><span class="hrow" style="gap:8px"><b style="font-size:15px">Jorge L.</b><span style="color:var(--accent);font-size:12px">★★★★☆</span><span class="cap">ayer</span></span><span style="font-size:15px;line-height:21px">Le sobra media hora, pero la música lo compensa.</span></div></div>
+        </div>
+      </div></div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>18 Perfil y preferencias</figcaption><div class="zoom"><div class="phone" id="s18">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="navl"><h3>Perfil</h3><button class="circle g glass" aria-label="Editar perfil"><svg class="i"><use href="#i-edit"/></svg></button></div>
+        <div class="stack" style="margin-top:16px">
+          <div class="card hrow"><span class="avatar" style="width:56px;height:56px;font-size:20px;background:linear-gradient(135deg,var(--accent),var(--graphite))">AT</span><div><b style="font-size:19px">Alex Tinoco</b><br><span class="cap">alex@utd.edu.mx · Miembro desde nov 2026</span></div></div>
+          <div class="card stack" style="gap:10px"><b>Géneros favoritos</b><div style="display:flex;flex-wrap:wrap;gap:8px" data-multi><button class="chip on">Ciencia ficción</button><button class="chip on">Drama</button><button class="chip">Acción</button><button class="chip">Animación</button><button class="chip">Terror</button></div>
+            <div class="kv" style="margin-top:4px"><span>Cine preferido</span><span>Prism Centro</span></div></div>
+          <div class="card stack" style="gap:4px"><b>Notificaciones</b>
+            <div class="trow between"><span>Estrenos</span><button class="toggle" role="switch" aria-checked="true" aria-label="Avisos de estrenos"></button></div>
+            <div class="trow between"><span>Eventos</span><button class="toggle" role="switch" aria-checked="true" aria-label="Avisos de eventos"></button></div>
+            <div class="trow between"><span>Promociones</span><button class="toggle" role="switch" aria-checked="false" aria-label="Avisos de promociones"></button></div></div>
+          <div class="card menu" style="padding:4px 16px"><div class="trow between"><span>Mis reservas</span><svg class="i" style="color:var(--label2)"><use href="#i-next"/></svg></div><div class="trow" style="color:var(--error)"><svg class="i"><use href="#i-logout"/></svg>Cerrar sesión</div></div>
+        </div></div>
+      <nav class="tabbar glass" aria-label="Navegación principal"><button class="tab"><svg class="i"><use href="#i-home"/></svg>Inicio</button><button class="tab"><svg class="i"><use href="#i-search"/></svg>Buscar</button><button class="tab"><svg class="i"><use href="#i-ticket"/></svg>Boletos</button><button class="tab" data-go="s15"><svg class="i"><use href="#i-heart"/></svg>Favoritos</button><button class="tab on" aria-current="page"><svg class="i"><use href="#i-person"/></svg>Perfil</button></nav>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>19 Notificaciones</figcaption><div class="zoom"><div class="phone" id="s19">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc glass"><button class="circle" aria-label="Atrás"><svg class="i"><use href="#i-back"/></svg></button><span class="t">Avisos</span><span class="cap" style="width:40px;color:var(--accent);font-weight:500">Leer</span></div>
+      <div class="scroll"><div class="stack" style="padding-top:116px;gap:10px">
+        <span class="over">Hoy</span>
+        <div class="noti card"><span class="b" style="background:var(--success)"><svg class="i"><use href="#i-ticket"/></svg></span><div style="flex:1"><b>Reserva confirmada</b><br><span class="cap">Órbita · Hoy 19:30 · F5, F6</span></div><span class="dot"></span></div>
+        <div class="noti card"><span class="b" style="background:var(--accent)"><svg class="i"><use href="#i-bell"/></svg></span><div style="flex:1"><b>Estreno mañana</b><br><span class="cap">“Neón 1999” llega a cartelera el viernes.</span></div><span class="dot"></span></div>
+        <span class="over" style="margin-top:6px">Esta semana</span>
+        <div class="noti card"><span class="b" style="background:var(--graphite)"><svg class="i"><use href="#i-cal"/></svg></span><div style="flex:1"><b>Maratón de ciencia ficción</b><br><span class="cap">Sáb 20 dic · 18:00 · Prism Centro</span></div></div>
+        <div class="noti card"><span class="b" style="background:var(--graphite)"><svg class="i"><use href="#i-film"/></svg></span><div style="flex:1"><b>Premiere con alfombra roja</b><br><span class="cap">Neón 1999 · Jue 11 dic · Prism Paseo</span></div></div>
+      </div></div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>20 Error de red</figcaption><div class="zoom"><div class="phone" id="s20">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px;opacity:.3"></i><i style="height:6px;opacity:.3"></i><i style="height:8px;opacity:.3"></i><i style="height:10px;opacity:.3"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="navl"><h3>Cartelera</h3></div>
+        <div class="empty" style="margin-top:150px"><div class="ic" style="color:var(--error)"><svg class="i"><use href="#i-wifi"/></svg></div><h4>Sin conexión</h4><p>No pudimos contactar al servidor. Revisa tu red e inténtalo de nuevo.</p><button class="btn primary">Reintentar</button></div></div>
+      <nav class="tabbar glass" aria-label="Navegación principal"><button class="tab on" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Inicio</button><button class="tab"><svg class="i"><use href="#i-search"/></svg>Buscar</button><button class="tab"><svg class="i"><use href="#i-ticket"/></svg>Boletos</button><button class="tab"><svg class="i"><use href="#i-heart"/></svg>Favoritos</button><button class="tab"><svg class="i"><use href="#i-person"/></svg>Perfil</button></nav>
+      <div class="home"></div>
+    </div></div></figure>
+  </div></section>
+
+  <!-- ================= ADMIN + PLUS ================= -->
+  <section class="flow" aria-labelledby="f6"><h2 id="f6">06 · Administración y PLUS · Boleto QR</h2><p>El boleto se emite con un código único; el validador lo acepta una vez y rechaza cualquier reuso.</p>
+  <div class="row">
+    <figure><figcaption>21 Panel administrativo</figcaption><div class="zoom"><div class="phone" id="s21">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="scroll"><div class="navl"><h3>Admin</h3><button class="circle g glass" data-go="s23" aria-label="Validar boletos"><svg class="i"><use href="#i-qr"/></svg></button></div>
+        <div class="stack" style="margin-top:14px">
+          <div class="kpis"><div class="kpi"><span class="cap">Reservas hoy</span><b class="num">128</b></div><div class="kpi"><span class="cap">Ocupación</span><b class="num">72 %</b></div><div class="kpi"><span class="cap">Ingresos (sim.)</span><b class="num">$10,880</b></div><div class="kpi"><span class="cap">Boletos validados</span><b class="num">96</b></div></div>
+          <div class="card stack" style="gap:10px"><div class="hrow between"><b>Reservas por día</b><span class="cap">Últimos 7 días</span></div><div class="bars" aria-hidden="true"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:92%"></i><i class="hi" style="height:80%"></i></div></div>
+          <div class="seg" role="tablist" data-single><button class="on" role="tab">Películas</button><button role="tab">Eventos</button><button role="tab">Funciones</button><button role="tab">Salas</button></div>
+          <div class="card" style="padding:4px 16px">
+            <div class="trow"><div class="poster" style="width:36px;height:54px;background:var(--orbita);border-radius:8px"></div><div style="flex:1"><b style="font-size:15px">Órbita</b><br><span class="cap">12 funciones · 3 cines</span></div><span class="pillst" style="background:var(--success-soft);color:#248A3D">En cartelera</span></div>
+            <div class="trow"><div class="poster" style="width:36px;height:54px;background:var(--neon);border-radius:8px"></div><div style="flex:1"><b style="font-size:15px">Neón 1999</b><br><span class="cap">Estreno 12 dic</span></div><span class="pillst" style="background:var(--accent-soft);color:#5E4BD6">Próximo</span></div>
+            <div class="trow"><div class="poster" style="width:36px;height:54px;background:var(--km);border-radius:8px"></div><div style="flex:1"><b style="font-size:15px">Kilómetro Cero</b><br><span class="cap">4 funciones · 1 cine</span></div><span class="pillst" style="background:var(--success-soft);color:#248A3D">En cartelera</span></div>
+          </div>
+        </div></div>
+      <button class="fab glass"><svg class="i"><use href="#i-plus"/></svg>Nueva película</button>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>22 PLUS · Boleto digital QR</figcaption><div class="zoom"><div class="phone dark" id="s22">
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc"><button class="circle glass-clear" data-go="s14" aria-label="Atrás"><svg class="i"><use href="#i-back"/></svg></button><span class="t">Mi boleto</span><span style="width:40px"></span></div>
+      <div class="scroll"><div style="padding-top:112px">
+        <div class="pass"><div class="top"></div>
+          <div class="body">
+            <div><span class="over" style="color:rgba(255,255,255,.6)">Prism Centro · Sala 4</span><h4 style="font-size:40px;letter-spacing:-1.2px;margin:2px 0 0">Órbita</h4></div>
+            <div class="grid"><div><small>Fecha</small><b>2 dic</b></div><div><small>Hora</small><b class="num">19:30</b></div><div><small>Formato</small><b>2D</b></div><div><small>Asientos</small><b>F5 · F6</b></div><div><small>Total</small><b class="num">$170</b></div><div><small>Estado</small><b style="color:var(--success)">Activo</b></div></div>
+            <div class="perf"><i></i><i></i></div>
+            <div class="qr"><canvas id="qr-main" width="29" height="29" aria-label="Código QR del boleto"></canvas></div>
+            <p style="text-align:center;margin:0;font-size:15px;letter-spacing:2px;font-weight:600">PRS-8K2D-41</p>
+            <p class="cap" style="text-align:center;margin:-8px 0 0;color:rgba(255,255,255,.55)">Válido para una sola entrada · se invalida al escanearse</p>
+          </div></div>
+      </div></div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>23 Validación · Boleto válido</figcaption><div class="zoom"><div class="phone dark" id="s23">
+      <div class="cam"></div>
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc"><button class="circle glass-clear" data-go="s21" aria-label="Cerrar"><svg class="i"><use href="#i-close"/></svg></button><span class="t">Validar boleto</span><span style="width:40px"></span></div>
+      <p style="position:absolute;top:128px;left:0;right:0;text-align:center;margin:0;color:rgba(255,255,255,.7);font-size:15px">Apunta al código QR del boleto</p>
+      <div class="viewfinder"><i></i><i></i><i></i><i></i><div class="mini"><canvas class="qr-mini" width="29" height="29"></canvas></div><div class="scanline"></div></div>
+      <div class="result glass">
+        <div class="hrow"><span class="badge" style="background:var(--success-soft);color:var(--success)"><svg class="i"><use href="#i-check"/></svg></span><div><b style="font-size:22px;letter-spacing:-.4px">Boleto válido</b><br><span class="cap">Entrada registrada · 19:12 · Acceso A</span></div></div>
+        <div class="kv"><span>Película</span><span>Órbita · Sala 4</span></div><div class="kv"><span>Asientos</span><span>F5, F6</span></div><div class="kv"><span>Código</span><span>PRS-8K2D-41</span></div>
+        <button class="btn primary" data-go="s24">Escanear siguiente</button>
+      </div>
+      <div class="home"></div>
+    </div></div></figure>
+
+    <figure><figcaption>24 Validación · Ya usado (rechazo)</figcaption><div class="zoom"><div class="phone dark" id="s24">
+      <div class="cam"></div>
+      <div class="status"><span>9:41</span><span class="bars"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span><span class="bat"><b></b></span></span></div>
+      <div class="navc"><button class="circle glass-clear" data-go="s21" aria-label="Cerrar"><svg class="i"><use href="#i-close"/></svg></button><span class="t">Validar boleto</span><span style="width:40px"></span></div>
+      <div class="viewfinder"><i style="border-color:var(--error)"></i><i style="border-color:var(--error)"></i><i style="border-color:var(--error)"></i><i style="border-color:var(--error)"></i><div class="mini"><canvas class="qr-mini" width="29" height="29"></canvas></div></div>
+      <div class="result glass">
+        <div class="hrow"><span class="badge" style="background:var(--error-soft);color:var(--error)"><svg class="i"><use href="#i-close"/></svg></span><div><b style="font-size:22px;letter-spacing:-.4px">Boleto ya utilizado</b><br><span class="cap">Rechazado · no se permite reingreso</span></div></div>
+        <div class="kv"><span>Primer escaneo</span><span>2 dic · 19:12 · Acceso A</span></div><div class="kv"><span>Intento actual</span><span>2 dic · 19:20 · Acceso B</span></div><div class="kv"><span>Código</span><span>PRS-8K2D-41</span></div>
+        <button class="btn secondary" data-go="s23">Escanear otro boleto</button>
+      </div>
+      <div class="home"></div>
+    </div></div></figure>
+  </div></section>
+
+  <footer>Prototipo de diseño de Prism (MOVIES APP, Unidad III). Películas, cines, precios y reservas son ficticios. Las capturas 00–11 provienen del archivo de Figma “Prism — MOVIES APP”.</footer>
+</div>
+
+<script>
+(function(){
+  // Navegación entre pantallas
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var t = document.getElementById(el.getAttribute('data-go')); if(!t) return;
+      t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth', block:'center', inline:'center'});
+      t.classList.add('target'); setTimeout(function(){ t.classList.remove('target'); }, 1400);
+    });
+  });
+  // Grupos de selección única / múltiple
+  document.querySelectorAll('[data-single]').forEach(function(g){
+    g.addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b || b.disabled || b.parentElement!==g) return; g.querySelectorAll(':scope > button').forEach(function(x){ x.classList.toggle('on', x===b); }); });
+  });
+  document.querySelectorAll('[data-multi]').forEach(function(g){ g.addEventListener('click', function(e){ var b=e.target.closest('button'); if(b) b.classList.toggle('on'); }); });
+  document.querySelectorAll('.toggle').forEach(function(t){ t.addEventListener('click', function(){ t.setAttribute('aria-checked', t.getAttribute('aria-checked')==='true' ? 'false':'true'); }); });
+
+  // Mapa de asientos
+  var PRICE = 85;
+  var taken = 'A3 A4 B5 B6 B7 C1 C2 D5 D6 D7 D8 E3 E4 G6 G7 G8 G9 F1 F2 F9 F10'.split(' ');
+  var acc = 'H1 H2 H9 H10'.split(' ');
+  var selected = ['F5','F6'];
+  var icon = function(id){ return '<svg class="i"><use href="#'+id+'"/></svg>'; };
+  var map = document.getElementById('seatmap');
+  'ABCDEFGH'.split('').forEach(function(r){
+    var row = document.createElement('div'); row.className='srow'; row.innerHTML = '<span class="l">'+r+'</span>';
+    for (var n=1;n<=10;n++){
+      var id = r+n, b = document.createElement('button');
+      b.className = 'seat'; b.dataset.id = id;
+      if (taken.indexOf(id)>-1){ b.className+=' taken'; b.disabled=true; b.innerHTML=icon('i-close'); b.setAttribute('aria-label','Asiento '+id+', ocupado'); }
+      else { if (acc.indexOf(id)>-1){ b.className+=' acc'; b.innerHTML=icon('i-acc'); }
+        b.setAttribute('aria-label','Asiento '+id+(acc.indexOf(id)>-1?', accesible':''));
+        b.addEventListener('click', toggle.bind(null,b)); }
+      row.appendChild(b);
+      if (n===5){ var a=document.createElement('span'); a.className='aisle'; row.appendChild(a); }
+    }
+    map.appendChild(row);
+  });
+  function paint(){
+    map.querySelectorAll('.seat:not(.taken)').forEach(function(b){
+      var on = selected.indexOf(b.dataset.id)>-1, isAcc = acc.indexOf(b.dataset.id)>-1;
+      b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on);
+      b.innerHTML = on ? icon('i-check') : (isAcc ? icon('i-acc') : '');
+    });
+    var n = selected.length, total = n*PRICE, list = selected.slice().sort().join(', ');
+    document.getElementById('seat-count').textContent = n ? (n+(n===1?' asiento · ':' asientos · ')+list) : 'Elige al menos un asiento';
+    document.getElementById('seat-total').textContent = '$'+total;
+    document.getElementById('confirm-btn').disabled = !n; document.getElementById('confirm-btn').style.opacity = n?1:.4;
+    document.getElementById('conf-seats').textContent = list || '—';
+    document.getElementById('conf-total').textContent = '$'+total+' (simulado)';
+  }
+  function toggle(b){ var i = selected.indexOf(b.dataset.id); if (i>-1) selected.splice(i,1); else if (selected.length<8) selected.push(b.dataset.id); paint(); }
+  paint();
+
+  // Estrellas
+  var stars = document.getElementById('stars'), rating = 4;
+  for (var s=1;s<=5;s++){ var sb=document.createElement('button'); sb.setAttribute('role','radio'); sb.setAttribute('aria-label',s+' estrellas'); sb.dataset.v=s; sb.innerHTML='<svg class="i f"><use href="#i-star"/></svg>'; stars.appendChild(sb); }
+  function paintStars(){ stars.querySelectorAll('button').forEach(function(b){ var on = +b.dataset.v<=rating; b.classList.toggle('on',on); b.setAttribute('aria-checked', +b.dataset.v===rating); }); }
+  stars.addEventListener('click', function(e){ var b=e.target.closest('button'); if(b){ rating=+b.dataset.v; paintStars(); } }); paintStars();
+
+  // QR decorativo determinista (no codifica datos reales)
+  function qr(canvas, seed){
+    var N=29, ctx=canvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,N,N); ctx.fillStyle='#111';
+    var x=seed; function rnd(){ x=(x*1103515245+12345)&0x7fffffff; return x/0x7fffffff; }
+    for (var i=0;i<N;i++) for (var j=0;j<N;j++) if (rnd()>0.52) ctx.fillRect(i,j,1,1);
+    [[0,0],[N-7,0],[0,N-7]].forEach(function(p){ ctx.fillStyle='#fff'; ctx.fillRect(p[0]-1<0?0:p[0]-1,p[1]-1<0?0:p[1]-1,9,9); ctx.fillStyle='#111'; ctx.fillRect(p[0],p[1],7,7); ctx.fillStyle='#fff'; ctx.fillRect(p[0]+1,p[1]+1,5,5); ctx.fillStyle='#111'; ctx.fillRect(p[0]+2,p[1]+2,3,3); });
+  }
+  qr(document.getElementById('qr-main'), 841);
+  document.querySelectorAll('.qr-mini').forEach(function(c){ qr(c, 841); });
+})();
+</script>
