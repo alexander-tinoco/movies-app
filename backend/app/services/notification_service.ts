@@ -17,7 +17,9 @@ export default class NotificationService {
     const users = await db
       .from('users')
       .leftJoin('user_preferences', 'user_preferences.user_id', 'users.id')
-      .where((q) => q.where(`user_preferences.${column}`, true).orWhereNull('user_preferences.user_id'))
+      .where((q) =>
+        q.where(`user_preferences.${column}`, true).orWhereNull('user_preferences.user_id')
+      )
       .select('users.id')
     if (!users.length) return 0
     const now = DateTime.utc().toSQL({ includeOffset: false })

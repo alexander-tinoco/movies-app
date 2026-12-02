@@ -10,7 +10,10 @@ import type { ModelQueryBuilderContract } from '@adonisjs/lucid/types/model'
 function withDetails(q: ModelQueryBuilderContract<typeof Reservation, Reservation>) {
   return q
     .preload('showtime', (s) =>
-      s.preload('movie', (m) => m.select('id', 'title', 'classification', 'duration_minutes', 'art_palette', 'poster_url'))
+      s
+        .preload('movie', (m) =>
+          m.select('id', 'title', 'classification', 'duration_minutes', 'art_palette', 'poster_url')
+        )
         .preload('room', (r) => r.preload('cinema'))
     )
     .preload('seats', (rs) => rs.preload('seat'))
@@ -37,10 +40,9 @@ export default class ReservationsController {
 
   /** GET /reservations/me */
   async mine({ auth }: HttpContext) {
-    const rows = await withDetails(Reservation.query().where('user_id', auth.getUserOrFail().id)).orderBy(
-      'created_at',
-      'desc'
-    )
+    const rows = await withDetails(
+      Reservation.query().where('user_id', auth.getUserOrFail().id)
+    ).orderBy('created_at', 'desc')
     return { data: rows }
   }
 

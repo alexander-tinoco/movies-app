@@ -17,7 +17,11 @@ export const registerValidator = vine.compile(
       .normalizeEmail({ all_lowercase: true })
       .unique(async (db, value) => !(await db.from('users').where('email', value).first())),
     password,
-    genreIds: vine.array(vine.number().positive().withoutDecimals()).maxLength(12).distinct().optional(),
+    genreIds: vine
+      .array(vine.number().positive().withoutDecimals())
+      .maxLength(12)
+      .distinct()
+      .optional(),
   })
 )
 
@@ -35,6 +39,10 @@ export const updateProfileValidator = vine.compile(
     notifyReleases: vine.boolean().optional(),
     notifyEvents: vine.boolean().optional(),
     notifyPromotions: vine.boolean().optional(),
-    genreIds: vine.array(vine.number().positive().withoutDecimals()).maxLength(12).distinct().optional(),
+    genreIds: vine
+      .array(vine.number().positive().withoutDecimals())
+      .maxLength(12)
+      .distinct()
+      .optional(),
   })
 )

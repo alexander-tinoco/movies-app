@@ -5,13 +5,18 @@ import { createEventValidator, updateEventValidator } from '#validators/catalog'
 import NotificationService from '#services/notification_service'
 import AppException from '#exceptions/app_exception'
 
-const toDT = (d: Date | null | undefined) => (d ? DateTime.fromJSDate(d) : d === null ? null : undefined)
+const toDT = (d: Date | null | undefined) =>
+  d ? DateTime.fromJSDate(d) : d === null ? null : undefined
 
 export default class AdminEventsController {
   /** POST /admin/events — avisa a quien tiene activadas las notificaciones de eventos. */
   async store({ request, response }: HttpContext) {
     const { startsAt, endsAt, ...data } = await request.validateUsing(createEventValidator)
-    const event = await Event.create({ ...data, startsAt: DateTime.fromJSDate(startsAt), endsAt: toDT(endsAt) ?? null })
+    const event = await Event.create({
+      ...data,
+      startsAt: DateTime.fromJSDate(startsAt),
+      endsAt: toDT(endsAt) ?? null,
+    })
     await NotificationService.broadcast(
       'event',
       'Nuevo evento',

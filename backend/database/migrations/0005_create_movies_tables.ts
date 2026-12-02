@@ -18,14 +18,30 @@ export default class extends BaseSchema {
       table.decimal('popularity', 8, 2).notNullable().defaultTo(0)
       table.decimal('rating_avg', 3, 2).notNullable().defaultTo(0)
       table.integer('ratings_count').unsigned().notNullable().defaultTo(0)
-      table.enum('status', ['now_showing', 'upcoming', 'archived']).notNullable().defaultTo('upcoming').index()
+      table
+        .enum('status', ['now_showing', 'upcoming', 'archived'])
+        .notNullable()
+        .defaultTo('upcoming')
+        .index()
       table.timestamp('created_at').notNullable()
       table.timestamp('updated_at').nullable()
     })
 
     this.schema.createTable('movie_genres', (table) => {
-      table.integer('movie_id').unsigned().notNullable().references('id').inTable('movies').onDelete('CASCADE')
-      table.integer('genre_id').unsigned().notNullable().references('id').inTable('genres').onDelete('CASCADE')
+      table
+        .integer('movie_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('movies')
+        .onDelete('CASCADE')
+      table
+        .integer('genre_id')
+        .unsigned()
+        .notNullable()
+        .references('id')
+        .inTable('genres')
+        .onDelete('CASCADE')
       table.primary(['movie_id', 'genre_id'])
     })
   }

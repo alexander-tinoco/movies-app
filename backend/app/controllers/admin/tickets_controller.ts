@@ -17,13 +17,21 @@ export default class AdminTicketsController {
   /** POST /admin/tickets/validate — PLUS 02: valida el QR en la entrada. */
   async validate({ auth, request, response }: HttpContext) {
     const { payload, gate } = await request.validateUsing(validateTicketValidator)
-    const { result, ticket } = await TicketService.validate(payload, auth.getUserOrFail().id, gate ?? null)
+    const { result, ticket } = await TicketService.validate(
+      payload,
+      auth.getUserOrFail().id,
+      gate ?? null
+    )
 
     let reservation = null
     if (ticket) {
       reservation = await Reservation.query()
         .where('id', ticket.reservationId)
-        .preload('showtime', (s) => s.preload('movie', (m) => m.select('id', 'title')).preload('room', (r) => r.preload('cinema')))
+        .preload('showtime', (s) =>
+          s
+            .preload('movie', (m) => m.select('id', 'title'))
+            .preload('room', (r) => r.preload('cinema'))
+        )
         .preload('seats', (rs) => rs.preload('seat'))
         .preload('user', (u) => u.select('id', 'full_name'))
         .first()
@@ -51,6 +59,8 @@ export default class AdminTicketsController {
 
   /** GET /admin/tickets/scans — bitácora de escaneos. */
   async scans() {
-    return { data: await TicketScan.query().orderBy('created_at', 'desc').orderBy('id', 'desc').limit(50) }
+    return {
+      data: await TicketScan.query().orderBy('created_at', 'desc').orderBy('id', 'desc').limit(50),
+    }
   }
 }

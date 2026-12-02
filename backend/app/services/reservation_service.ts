@@ -10,7 +10,8 @@ import Notification from '#models/notification'
 import TicketService from '#services/ticket_service'
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-const pick = (n: number) => Array.from({ length: n }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
+const pick = (n: number) =>
+  Array.from({ length: n }, () => ALPHABET[randomInt(ALPHABET.length)]).join('')
 
 /**
  * Reserva simulada sin doble venta. Tres capas:
@@ -25,7 +26,10 @@ export default class ReservationService {
   }
 
   static async takenSeatIds(showtimeId: number) {
-    const rows = await db.from('reservation_seats').where('showtime_id', showtimeId).select('seat_id')
+    const rows = await db
+      .from('reservation_seats')
+      .where('showtime_id', showtimeId)
+      .select('seat_id')
     return rows.map((r) => Number(r.seat_id))
   }
 
@@ -46,7 +50,10 @@ export default class ReservationService {
           .whereIn('id', seatIds)
           .where('room_id', showtime.roomId)
         if (seats.length !== seatIds.length) {
-          throw AppException.unprocessable('Algún asiento no pertenece a esta sala.', 'INVALID_SEATS')
+          throw AppException.unprocessable(
+            'Algún asiento no pertenece a esta sala.',
+            'INVALID_SEATS'
+          )
         }
 
         const taken = await trx
@@ -78,13 +85,16 @@ export default class ReservationService {
         )
         await TicketService.issue(reservation.id, trx)
 
-        const labels = seats.map((s) => s.label).sort().join(', ')
+        const labels = seats
+          .map((s) => s.label)
+          .sort()
+          .join(', ')
         await Notification.create(
           {
             userId,
             type: 'reservation',
             title: 'Reserva confirmada',
-            body: `${showtime.movie.title} · ${showtime.startsAt.setZone('America/Mexico_City').setLocale('es').toFormat("ccc d LLL, HH:mm")} · Asientos ${labels}`,
+            body: `${showtime.movie.title} · ${showtime.startsAt.setZone('America/Mexico_City').setLocale('es').toFormat('ccc d LLL, HH:mm')} · Asientos ${labels}`,
             data: { reservationId: reservation.id, code: reservation.code },
           },
           { client: trx }

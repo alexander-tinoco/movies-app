@@ -35,7 +35,9 @@ export default class HttpExceptionHandler extends ExceptionHandler {
       })
     }
     if (error instanceof authErrors.E_UNAUTHORIZED_ACCESS) {
-      return send(401, { error: { code: 'UNAUTHORIZED', message: 'Inicia sesión para continuar.' } })
+      return send(401, {
+        error: { code: 'UNAUTHORIZED', message: 'Inicia sesión para continuar.' },
+      })
     }
     if (error instanceof authErrors.E_INVALID_CREDENTIALS) {
       return send(401, {
@@ -53,7 +55,9 @@ export default class HttpExceptionHandler extends ExceptionHandler {
       return send(409, { error: { code: 'DUPLICATE', message: 'El registro ya existe.' } })
     }
     if (dbCode === 'ER_NO_REFERENCED_ROW_2') {
-      return send(422, { error: { code: 'INVALID_REFERENCE', message: 'Una referencia no existe.' } })
+      return send(422, {
+        error: { code: 'INVALID_REFERENCE', message: 'Una referencia no existe.' },
+      })
     }
 
     const status = (error as { status?: number })?.status ?? 500

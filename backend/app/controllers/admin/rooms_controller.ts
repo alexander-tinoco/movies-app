@@ -20,7 +20,13 @@ export default class AdminRoomsController {
     const accessible = new Set(data.accessibleSeats ?? [])
     const room = await db.transaction(async (trx) => {
       const r = await Room.create(
-        { cinemaId: data.cinemaId, name: data.name, format: data.format, rowsCount: data.rowsCount, seatsPerRow: data.seatsPerRow },
+        {
+          cinemaId: data.cinemaId,
+          name: data.name,
+          format: data.format,
+          rowsCount: data.rowsCount,
+          seatsPerRow: data.seatsPerRow,
+        },
         { client: trx }
       )
       const seats = []
@@ -31,7 +37,11 @@ export default class AdminRoomsController {
             room_id: r.id,
             row_label: row,
             number: n,
-            type: accessible.has(`${row}${n}`) ? 'accessible' : data.format === 'VIP' ? 'vip' : 'standard',
+            type: accessible.has(`${row}${n}`)
+              ? 'accessible'
+              : data.format === 'VIP'
+                ? 'vip'
+                : 'standard',
           })
         }
       }

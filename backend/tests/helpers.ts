@@ -25,6 +25,8 @@ export async function freeSeats(client: ApiClient, min = 4, skip = 0) {
   const shows = (await client.get('/showtimes')).body().data as any[]
   const show = shows.filter((s) => s.availableSeats >= min + 10)[skip]
   const map = (await client.get(`/showtimes/${show.id}/seats`)).body().data
-  const seats = (map.seats as any[]).filter((x) => x.status === 'available' && x.type !== 'accessible')
+  const seats = (map.seats as any[]).filter(
+    (x) => x.status === 'available' && x.type !== 'accessible'
+  )
   return { show, seatIds: seats.map((x) => x.id as number), roomId: show.roomId as number }
 }

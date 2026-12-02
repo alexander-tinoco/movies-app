@@ -20,7 +20,9 @@ export default class UsersController {
       .select(
         db.raw('(select count(*) from favorites where user_id = users.id) as favorites'),
         db.raw('(select count(*) from reviews where user_id = users.id) as reviews'),
-        db.raw("(select count(*) from reservations where user_id = users.id and status = 'confirmed') as reservations")
+        db.raw(
+          "(select count(*) from reservations where user_id = users.id and status = 'confirmed') as reservations"
+        )
       )
       .first()
     return {
@@ -66,7 +68,11 @@ export default class UsersController {
       await prefs.save()
       if (data.genreIds) {
         const valid = await trx.from('genres').whereIn('id', data.genreIds).select('id')
-        await user.related('favoriteGenres').sync(valid.map((g) => g.id), true, trx)
+        await user.related('favoriteGenres').sync(
+          valid.map((g) => g.id),
+          true,
+          trx
+        )
       }
     })
     return { user: user.serialize(), ...(await this.profile(user.id)) }

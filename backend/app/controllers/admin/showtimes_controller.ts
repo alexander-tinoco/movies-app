@@ -10,7 +10,12 @@ import { createShowtimeValidator, updateShowtimeValidator } from '#validators/ca
 /** Margen de limpieza entre funciones de la misma sala. */
 const CLEANUP_MINUTES = 20
 
-async function assertRoomFree(roomId: number, startsAt: DateTime, durationMinutes: number, ignoreId?: number) {
+async function assertRoomFree(
+  roomId: number,
+  startsAt: DateTime,
+  durationMinutes: number,
+  ignoreId?: number
+) {
   const end = startsAt.plus({ minutes: durationMinutes + CLEANUP_MINUTES })
   const q = db
     .from('showtimes')
@@ -24,7 +29,9 @@ async function assertRoomFree(roomId: number, startsAt: DateTime, durationMinute
   if (ignoreId) q.whereNot('showtimes.id', ignoreId)
   const clash = await q.select('showtimes.id').first()
   if (clash) {
-    throw AppException.conflict('La sala ya tiene una función en ese horario.', 'ROOM_BUSY', { showtimeId: clash.id })
+    throw AppException.conflict('La sala ya tiene una función en ese horario.', 'ROOM_BUSY', {
+      showtimeId: clash.id,
+    })
   }
 }
 
@@ -60,7 +67,8 @@ export default class AdminShowtimesController {
   async destroy({ params, response }: HttpContext) {
     const showtime = await Showtime.findOrFail(params.id)
     const sold = await db.from('reservations').where('showtime_id', showtime.id).first()
-    if (sold) throw AppException.conflict('La función tiene reservas; no se puede borrar.', 'HAS_BOOKINGS')
+    if (sold)
+      throw AppException.conflict('La función tiene reservas; no se puede borrar.', 'HAS_BOOKINGS')
     await showtime.delete()
     return response.noContent()
   }

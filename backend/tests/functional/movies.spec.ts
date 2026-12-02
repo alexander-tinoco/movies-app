@@ -20,9 +20,15 @@ test.group('Catálogo', () => {
 
   test('filtro por género (slug) y búsqueda por título', async ({ client, assert }) => {
     const byGenre = await client.get('/movies').qs({ genre: 'terror' })
-    assert.deepEqual(byGenre.body().data.map((m: any) => m.title), ['Bruma'])
+    assert.deepEqual(
+      byGenre.body().data.map((m: any) => m.title),
+      ['Bruma']
+    )
     const search = await client.get('/movies/search').qs({ q: 'marea' })
-    assert.deepEqual(search.body().data.map((m: any) => m.title), ['Marea Alta'])
+    assert.deepEqual(
+      search.body().data.map((m: any) => m.title),
+      ['Marea Alta']
+    )
     const none = await client.get('/movies/search').qs({ q: 'zzzz' })
     assert.lengthOf(none.body().data, 0)
   })
