@@ -9,6 +9,7 @@ import '../../models/models.dart';
 import '../../state/app_state.dart';
 import '../../widgets/prism.dart';
 import 'admin_forms.dart';
+import 'tmdb_import_screen.dart';
 import 'validate_ticket_screen.dart';
 
 /// Panel de administración: KPIs, gráfica de reservas y gestión de catálogo.
@@ -57,6 +58,23 @@ class _AdminScreenState extends State<AdminScreen> {
     }
   }
 
+  bool _syncing = false;
+
+  Future<void> _sync() async {
+    setState(() => _syncing = true);
+    try {
+      final s = (await _api.post('/admin/tmdb/sync'))['data'] as Map<String, dynamic>;
+      if (mounted) {
+        toast(context, 'TMDB: ${s['nowShowing']} en cartelera, ${s['upcoming']} próximas, ${s['created']} nuevas, ${s['showtimesCreated']} funciones');
+      }
+      _refresh();
+    } on ApiException catch (e) {
+      if (mounted) toast(context, e.message, error: true);
+    } finally {
+      if (mounted) setState(() => _syncing = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Administración'), actions: [
@@ -85,6 +103,12 @@ class _AdminScreenState extends State<AdminScreen> {
           const SizedBox(height: 16),
           PrismButton('Validar boleto en la entrada', kind: BtnKind.accent, icon: CupertinoIcons.qrcode_viewfinder,
               onPressed: () => Navigator.of(context, rootNavigator: true).push(route(const ValidateTicketScreen()))),
+          const SizedBox(height: 10),
+          Row(children: [
+            Expanded(child: PrismButton('Sincronizar TMDB', kind: BtnKind.secondary, icon: CupertinoIcons.arrow_2_circlepath, loading: _syncing, onPressed: _sync)),
+            const SizedBox(width: 10),
+            Expanded(child: PrismButton('Importar', kind: BtnKind.secondary, icon: CupertinoIcons.cloud_download, onPressed: () => _edit(const TmdbImportScreen()))),
+          ]),
           const SizedBox(height: 20),
           CupertinoSlidingSegmentedControl<int>(
             groupValue: _tab,

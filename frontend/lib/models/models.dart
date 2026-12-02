@@ -21,6 +21,13 @@ class Movie {
         durationMinutes = (j['durationMinutes'] ?? 0) as int,
         releaseDate = j['releaseDate'] == null ? null : DateTime.parse(j['releaseDate'] as String),
         posterUrl = j['posterUrl'] as String?,
+        backdropUrl = j['backdropUrl'] as String?,
+        originalTitle = j['originalTitle'] as String?,
+        tagline = j['tagline'] as String?,
+        director = j['director'] as String?,
+        cast = ((j['cast'] ?? []) as List).map((c) => CastMember.fromJson(c as Map<String, dynamic>)).toList(),
+        tmdbVote = _n(j['tmdbVote']).toDouble(),
+        tmdbId = j['tmdbId'] as int?,
         trailerUrl = j['trailerUrl'] as String?,
         artPalette = j['artPalette'] as String?,
         ratingAvg = _n(j['ratingAvg']).toDouble(),
@@ -38,6 +45,13 @@ class Movie {
   final int durationMinutes;
   final DateTime? releaseDate;
   final String? posterUrl;
+  final String? backdropUrl;
+  final String? originalTitle;
+  final String? tagline;
+  final String? director;
+  final List<CastMember> cast;
+  final double tmdbVote;
+  final int? tmdbId;
   final String? trailerUrl;
   final String? artPalette;
   final double ratingAvg;
@@ -50,6 +64,16 @@ class Movie {
 
   bool get isUpcoming => status == 'upcoming';
   String get genreLine => genres.map((g) => g.name).join(', ');
+}
+
+class CastMember {
+  CastMember.fromJson(Map<String, dynamic> j)
+      : name = j['name'] as String,
+        character = j['character'] as String?,
+        profileUrl = j['profileUrl'] as String?;
+  final String name;
+  final String? character;
+  final String? profileUrl;
 }
 
 class Review {
@@ -228,6 +252,7 @@ class EventItem {
         startsAt = _d(j['startsAt']),
         endsAt = _dn(j['endsAt']),
         artPalette = j['artPalette'] as String?,
+        imageUrl = (j['imageUrl'] ?? (j['movie'] as Map?)?['backdropUrl'] ?? (j['movie'] as Map?)?['posterUrl']) as String?,
         capacity = j['capacity'] as int?,
         cinemaId = j['cinemaId'] as int?,
         movieId = j['movieId'] as int?,
@@ -240,6 +265,7 @@ class EventItem {
   final DateTime startsAt;
   final DateTime? endsAt;
   final String? artPalette;
+  final String? imageUrl;
   final int? capacity;
   final int? cinemaId;
   final int? movieId;

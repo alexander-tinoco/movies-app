@@ -221,8 +221,17 @@ class PosterArt extends StatelessWidget {
             ),
           ),
         ),
-        if (imageUrl != null) Image.network(imageUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox()),
-        if (child != null) child!,
+        if (imageUrl != null)
+          Image.network(
+            imageUrl!,
+            fit: BoxFit.cover,
+            // Aparece suave sobre el degradado mientras carga; si falla, queda el degradado.
+            frameBuilder: (_, child, frame, sync) => sync
+                ? child
+                : AnimatedOpacity(opacity: frame == null ? 0 : 1, duration: const Duration(milliseconds: 300), child: child),
+            errorBuilder: (_, _, _) => const SizedBox(),
+          ),
+        ?child,
       ]),
     );
   }
@@ -283,7 +292,7 @@ class PosterCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: T.caption,
               ),
-              if (footer != null) footer!,
+              ?footer,
             ]),
           ),
         ),
@@ -341,7 +350,7 @@ class LargeTitle extends StatelessWidget {
               Text(title, style: T.largeTitle),
             ]),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
         ]),
       );
 }

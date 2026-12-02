@@ -96,8 +96,43 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
                   const Icon(CupertinoIcons.chevron_right, size: 14, color: Colors.white54),
                 ]),
               ),
-            const SizedBox(height: 18),
+            if (m.tmdbVote > 0) ...[
+              const SizedBox(height: 10),
+              Row(children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: const Color(0xFF01B4E4).withValues(alpha: 0.18), borderRadius: BorderRadius.circular(8)),
+                  child: Text('TMDB ${m.tmdbVote.toStringAsFixed(1)}', style: T.caption.copyWith(color: const Color(0xFF7FDBF5), fontWeight: FontWeight.w700)),
+                ),
+                const SizedBox(width: 8),
+                Text('Calificación del público en TMDB', style: T.caption.copyWith(color: white70)),
+              ]),
+            ],
+            if (m.tagline != null) ...[
+              const SizedBox(height: 18),
+              Text('“${m.tagline}”', style: T.headline.copyWith(color: Colors.white, fontStyle: FontStyle.italic)),
+            ],
+            const SizedBox(height: 14),
             Text(m.synopsis, style: T.body.copyWith(color: Colors.white.withValues(alpha: 0.9))),
+            if (m.director != null || m.originalTitle != null) ...[
+              const SizedBox(height: 16),
+              if (m.director != null) Text('Dirección: ${m.director}', style: T.callout.copyWith(color: white70)),
+              if (m.originalTitle != null) Text('Título original: ${m.originalTitle}', style: T.callout.copyWith(color: white70)),
+            ],
+            if (m.cast.isNotEmpty) ...[
+              const SizedBox(height: 24),
+              Text('REPARTO', style: T.overline.copyWith(color: white70)),
+              const SizedBox(height: 10),
+              SizedBox(
+                height: 128,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: m.cast.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
+                  itemBuilder: (_, i) => _CastTile(member: m.cast[i]),
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             if (m.isUpcoming && m.releaseDate != null) ...[
               Text('ESTRENO EN', style: T.overline.copyWith(color: white70)),
@@ -149,4 +184,29 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
     await Navigator.of(context, rootNavigator: true).push(route(ReviewsScreen(movie: m)));
     reload();
   }
+}
+
+class _CastTile extends StatelessWidget {
+  const _CastTile({required this.member});
+  final CastMember member;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 76,
+        child: Column(children: [
+          ClipOval(
+            child: SizedBox(
+              width: 64,
+              height: 64,
+              child: member.profileUrl == null
+                  ? Container(color: Colors.white12, child: const Icon(CupertinoIcons.person_fill, color: Colors.white38))
+                  : Image.network(member.profileUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => Container(color: Colors.white12)),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(member.name, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: Colors.white, fontSize: 11.5)),
+          if (member.character != null)
+            Text(member.character!, maxLines: 1, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: Colors.white54, fontSize: 10.5)),
+        ]),
+      );
 }

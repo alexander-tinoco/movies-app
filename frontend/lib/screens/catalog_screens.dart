@@ -54,7 +54,7 @@ class _UpcomingCard extends StatelessWidget {
           height: 240,
           child: PosterArt(
             palette: movie.artPalette,
-            imageUrl: movie.posterUrl,
+            imageUrl: movie.backdropUrl ?? movie.posterUrl,
             seed: movie.id,
             radius: P.rLg,
             child: Container(
@@ -192,6 +192,7 @@ class EventCard extends StatelessWidget {
         height: compact ? 170 : 200,
         child: PosterArt(
           palette: event.artPalette,
+          imageUrl: event.imageUrl,
           seed: event.id,
           radius: 24,
           child: Container(

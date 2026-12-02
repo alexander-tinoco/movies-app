@@ -136,7 +136,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     _update({'genreIds': next.toList()});
                   }),
               ]),
-              const SizedBox(height: 32),
+              const SizedBox(height: 28),
+              const _About(),
+              const SizedBox(height: 20),
               PrismButton('Cerrar sesión', kind: BtnKind.destructive, onPressed: () => context.read<AppState>().logout()),
             ]);
           },
@@ -165,5 +167,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
         value: value,
         activeTrackColor: P.success,
         onChanged: onChanged,
+      );
+}
+
+/// Atribución requerida por los términos de uso de la API de TMDB.
+class _About extends StatelessWidget {
+  const _About();
+  @override
+  Widget build(BuildContext context) => Card2(
+        child: Row(children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: BoxDecoration(color: const Color(0xFF0D253F), borderRadius: BorderRadius.circular(8)),
+            child: Text('TMDB', style: T.callout.copyWith(color: const Color(0xFF01B4E4), fontWeight: FontWeight.w800)),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'Datos e imágenes de películas: The Movie Database (TMDB). Este producto usa la API de TMDB, pero no está avalado ni certificado por TMDB.',
+              style: T.caption,
+            ),
+          ),
+        ]),
       );
 }
