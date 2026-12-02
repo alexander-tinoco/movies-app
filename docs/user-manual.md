@@ -5,7 +5,7 @@
 2. Para registrarte pon tu nombre, tu correo y una contraseña de al menos 8 caracteres con una mayúscula y un número. Si quieres, elige tus géneros favoritos.
 3. Si algún dato está mal, el campo se marca en rojo con el motivo.
 
-<img src="evidencias/01-bienvenida.jpg" width="220"> <img src="evidencias/02-login.jpg" width="220">
+<img src="docs/evidence/01-bienvenida.jpg" width="220"> <img src="docs/evidence/02-login.jpg" width="220">
 
 ## 2. Inicio
 - **En cartelera**: películas disponibles. Los chips de género de arriba filtran la lista.
@@ -14,12 +14,12 @@
 - **Cines y salas**: mapa simulado con la distancia a cada cine, sus salas y formatos.
 - La **campana** muestra cuántos avisos tienes sin leer.
 
-<img src="evidencias/03-inicio.jpg" width="220"> <img src="evidencias/10-proximos-eventos.jpg" width="220"> <img src="evidencias/11-cines.jpg" width="220">
+<img src="docs/evidence/03-inicio.jpg" width="220"> <img src="docs/evidence/10-proximos-eventos.jpg" width="220"> <img src="docs/evidence/11-cines.jpg" width="220">
 
 ## 3. Buscar
 Escribe parte del título. Con el botón de filtros eliges el año de estreno y el orden (popularidad, calificación, estreno o título), y con los chips filtras por género. Si no hay resultados, la app te lo indica.
 
-<img src="evidencias/09-busqueda.jpg" width="220">
+<img src="docs/evidence/09-busqueda.jpg" width="220">
 
 ## 4. Detalle de película
 Muestra la sinopsis, la clasificación, la duración, los géneros y la calificación promedio. Desde aquí puedes:
@@ -28,7 +28,7 @@ Muestra la sinopsis, la clasificación, la duración, los géneros y la califica
 - **Escribir reseña** (de 1 a 5 estrellas y un comentario). Solo se permite una por película, y puedes editarla o eliminarla.
 - **Comprar boletos**.
 
-<img src="evidencias/04-detalle.jpg" width="220">
+<img src="docs/evidence/04-detalle.jpg" width="220">
 
 ## 5. Reservar
 1. Elige el **día**. Las funciones aparecen agrupadas por cine, con formato, idioma, lugares libres y precio.
@@ -36,12 +36,12 @@ Muestra la sinopsis, la clasificación, la duración, los géneros y la califica
 3. Toca **Confirmar reserva**. Si alguien ganó un asiento un segundo antes, la app te avisa, lo marca en rojo y actualiza el mapa.
 4. En la **Confirmación** ves el código de la reserva. Toca **Ver mi boleto**.
 
-<img src="evidencias/05-horarios.jpg" width="220"> <img src="evidencias/06-asientos-seleccion.jpg" width="220"> <img src="evidencias/07-confirmacion.jpg" width="220">
+<img src="docs/evidence/05-horarios.jpg" width="220"> <img src="docs/evidence/06-asientos-seleccion.jpg" width="220"> <img src="docs/evidence/07-confirmacion.jpg" width="220">
 
 ## 6. Boleto digital (PLUS)
 En la pestaña **Boletos** están tus reservas próximas y tu historial. Cada boleto muestra el **QR** que se presenta en la entrada. Después de usarse aparece como *USADO*, y si cancelas la reserva aparece como *ANULADO*. Puedes cancelar una reserva activa: los asientos se liberan.
 
-<img src="evidencias/08-boleto-qr.jpg" width="220">
+<img src="docs/evidence/08-boleto-qr.jpg" width="220">
 
 ## 7. Favoritos, perfil y avisos
 - **Favoritos**: tus películas guardadas. Si no tienes ninguna, verás un mensaje que te invita a agregar una.
@@ -54,8 +54,8 @@ Desde **Perfil → Panel de administración**:
 - En las pestañas **Películas**, **Eventos**, **Funciones** y **Salas**, el botón **+** agrega, al tocar una fila se edita y el ícono de basura la elimina. La API impide empalmar funciones en la misma sala, borrar funciones que ya tienen boletos y borrar salas con funciones.
 - **Validar boleto**: abre la cámara o pega el contenido del QR. El resultado aparece en verde (**Acceso permitido**) o en rojo (**Boleto ya usado**, **anulado** o **QR no válido**), con los datos del titular y la función.
 
-<img src="evidencias/12-perfil-admin.jpg" width="220"> <img src="evidencias/13-panel-admin.jpg" width="220">
-<img src="evidencias/14-validacion-valida.jpg" width="220"> <img src="evidencias/15-validacion-ya-usado.jpg" width="220">
+<img src="docs/evidence/12-perfil-admin.jpg" width="220"> <img src="docs/evidence/13-panel-admin.jpg" width="220">
+<img src="docs/evidence/14-validacion-valida.jpg" width="220"> <img src="docs/evidence/15-validacion-ya-usado.jpg" width="220">
 
 ## 9. Sin conexión
 Si la API no responde, cada pantalla muestra **Sin conexión** con el botón **Reintentar**, y tu sesión se conserva.

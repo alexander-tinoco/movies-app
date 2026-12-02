@@ -1,4 +1,4 @@
-# SDD ledger — plan: movies-app/documentation/design/plans/2026-12-02-figma-prism.md
+# SDD ledger — plan: movies-app/docs/design/plans/2026-12-02-figma-prism.md
 
 Figma file: https://www.figma.com/design/15zmxIyo4KWU25xrHNgyrk · fileKey 15zmxIyo4KWU25xrHNgyrk · session 457d7d22-e36c-44cf-a0d8-e49dfc26a422
 Pages: Portada + Fundamentos 0:1 · Componentes 1:4 · Pantallas 1:5
