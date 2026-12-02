@@ -43,6 +43,8 @@ jobs:
       TMDB_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
+      - name: Use native password auth for the CI user
+        run: mysql -h 127.0.0.1 -uroot -proot -e "ALTER USER 'prism'@'%' IDENTIFIED WITH mysql_native_password BY 'prism_ci'; FLUSH PRIVILEGES;"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -64,6 +66,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: 3.44.3
           cache: true
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test
