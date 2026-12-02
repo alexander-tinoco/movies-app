@@ -77,8 +77,6 @@ URL base en desarrollo: `http://localhost:3333`. Todas las respuestas son JSON.
 | GET | `/admin/tmdb/search?q=` | Busca en TMDB; cada resultado trae `tmdbId`, `title`, `releaseDate`, `posterUrl` e `imported` |
 | POST | `/admin/movies/import-tmdb` | `{ tmdbId }`. Crea (201) o actualiza (200) la película con todos sus datos de TMDB |
 | POST | `/admin/tmdb/sync` | `{ pages? }` (1–5). Sincroniza géneros, cartelera, estrenos y funciones; devuelve el resumen |
-
-Las tres rutas de TMDB requieren `TMDB_API_KEY` en `backend/.env`; sin ella responden 503 `TMDB_DISABLED`. Una llave rechazada por TMDB responde 502 `TMDB_UNAUTHORIZED`.
 | POST | `/admin/events` | Crear evento. Avisa a quien activó "eventos" |
 | PUT / DELETE | `/admin/events/:id` | Editar o eliminar |
 | POST | `/admin/showtimes` | `{ movieId, roomId, startsAt, language, price }`. 409 `ROOM_BUSY` si se empalma con otra función (duración + 20 min de limpieza) |
@@ -90,6 +88,8 @@ Las tres rutas de TMDB requieren `TMDB_API_KEY` en `backend/.env`; sin ella resp
 | POST | `/admin/cinemas` | Crear un cine con ubicación |
 | POST | `/admin/tickets/validate` | **PLUS 02**: `{ payload, gate? }`. Responde `200 valid`, `409 already_used`, `409 void` o `422 invalid` |
 | GET | `/admin/tickets/scans` | Bitácora de los últimos 50 escaneos |
+
+Las tres rutas de TMDB requieren `TMDB_API_KEY` en `backend/.env`; sin ella responden 503 `TMDB_DISABLED`. Una llave rechazada por TMDB responde 502 `TMDB_UNAUTHORIZED`.
 
 ## Postman
 

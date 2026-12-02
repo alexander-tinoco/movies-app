@@ -1,0 +1,13 @@
+{
+  "name": "prism-docs-pdf",
+  "private": true,
+  "description": "Builds the APA-formatted PDFs in docs/pdf from the Markdown in docs/",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "15.0.12",
+    "mermaid": "11.4.1"
+  }
+}

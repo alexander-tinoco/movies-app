@@ -3,7 +3,7 @@
 ## Arquitectura general
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph App["App Flutter (Android / iOS / Web)"]
         UI[Pantallas] --> ST[AppState · Provider]
         ST --> API[Cliente HTTP · Bearer token]
@@ -64,7 +64,7 @@ sequenceDiagram
     A-->>F: mapa (libre / ocupado / accesible)
     U->>F: Confirmar
     F->>A: POST /reservations {showtimeId, seatIds}
-    A->>D: BEGIN; SELECT showtime FOR UPDATE
+    A->>D: BEGIN · SELECT showtime FOR UPDATE
     A->>D: ¿asientos ya en reservation_seats?
     alt alguno ocupado
         A-->>F: 409 SEATS_TAKEN {seatIds}
