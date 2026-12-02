@@ -60,7 +60,9 @@ router.get('/cinemas', [CinemasController, 'index'])
 router.get('/cinemas/:id', [CinemasController, 'show']).where('id', router.matchers.number())
 router.get('/showtimes', [ShowtimesController, 'index'])
 router.get('/showtimes/:id', [ShowtimesController, 'show']).where('id', router.matchers.number())
-router.get('/showtimes/:id/seats', [ShowtimesController, 'seats']).where('id', router.matchers.number())
+router
+  .get('/showtimes/:id/seats', [ShowtimesController, 'seats'])
+  .where('id', router.matchers.number())
 
 // Usuario con sesión
 router
@@ -70,21 +72,33 @@ router
 
     router.get('/favorites', [FavoritesController, 'index'])
     router.post('/favorites', [FavoritesController, 'store'])
-    router.delete('/favorites/:movieId', [FavoritesController, 'destroy']).where('movieId', router.matchers.number())
+    router
+      .delete('/favorites/:movieId', [FavoritesController, 'destroy'])
+      .where('movieId', router.matchers.number())
 
     router.post('/reviews', [ReviewsController, 'store'])
     router.put('/reviews/:id', [ReviewsController, 'update']).where('id', router.matchers.number())
-    router.delete('/reviews/:id', [ReviewsController, 'destroy']).where('id', router.matchers.number())
+    router
+      .delete('/reviews/:id', [ReviewsController, 'destroy'])
+      .where('id', router.matchers.number())
 
     router.post('/reservations', [ReservationsController, 'store'])
     router.get('/reservations/me', [ReservationsController, 'mine'])
-    router.get('/reservations/:id', [ReservationsController, 'show']).where('id', router.matchers.number())
-    router.post('/reservations/:id/cancel', [ReservationsController, 'cancel']).where('id', router.matchers.number())
-    router.get('/reservations/:id/ticket', [ReservationsController, 'ticket']).where('id', router.matchers.number())
+    router
+      .get('/reservations/:id', [ReservationsController, 'show'])
+      .where('id', router.matchers.number())
+    router
+      .post('/reservations/:id/cancel', [ReservationsController, 'cancel'])
+      .where('id', router.matchers.number())
+    router
+      .get('/reservations/:id/ticket', [ReservationsController, 'ticket'])
+      .where('id', router.matchers.number())
 
     router.get('/notifications/me', [NotificationsController, 'index'])
     router.patch('/notifications/read-all', [NotificationsController, 'readAll'])
-    router.patch('/notifications/:id/read', [NotificationsController, 'read']).where('id', router.matchers.number())
+    router
+      .patch('/notifications/:id/read', [NotificationsController, 'read'])
+      .where('id', router.matchers.number())
   })
   .use(middleware.auth())
 
@@ -96,21 +110,37 @@ router
     router.get('/movies', [AdminMoviesController, 'index'])
     router.post('/movies', [AdminMoviesController, 'store'])
     router.post('/movies/import-tmdb', [AdminMoviesController, 'importTmdb'])
-    router.put('/movies/:id', [AdminMoviesController, 'update']).where('id', router.matchers.number())
-    router.delete('/movies/:id', [AdminMoviesController, 'destroy']).where('id', router.matchers.number())
+    router.get('/tmdb/search', [AdminMoviesController, 'searchTmdb'])
+    router.post('/tmdb/sync', [AdminMoviesController, 'syncTmdb'])
+    router
+      .put('/movies/:id', [AdminMoviesController, 'update'])
+      .where('id', router.matchers.number())
+    router
+      .delete('/movies/:id', [AdminMoviesController, 'destroy'])
+      .where('id', router.matchers.number())
 
     router.post('/events', [AdminEventsController, 'store'])
-    router.put('/events/:id', [AdminEventsController, 'update']).where('id', router.matchers.number())
-    router.delete('/events/:id', [AdminEventsController, 'destroy']).where('id', router.matchers.number())
+    router
+      .put('/events/:id', [AdminEventsController, 'update'])
+      .where('id', router.matchers.number())
+    router
+      .delete('/events/:id', [AdminEventsController, 'destroy'])
+      .where('id', router.matchers.number())
 
     router.post('/showtimes', [AdminShowtimesController, 'store'])
-    router.put('/showtimes/:id', [AdminShowtimesController, 'update']).where('id', router.matchers.number())
-    router.delete('/showtimes/:id', [AdminShowtimesController, 'destroy']).where('id', router.matchers.number())
+    router
+      .put('/showtimes/:id', [AdminShowtimesController, 'update'])
+      .where('id', router.matchers.number())
+    router
+      .delete('/showtimes/:id', [AdminShowtimesController, 'destroy'])
+      .where('id', router.matchers.number())
 
     router.get('/rooms', [AdminRoomsController, 'index'])
     router.post('/rooms', [AdminRoomsController, 'store'])
     router.put('/rooms/:id', [AdminRoomsController, 'update']).where('id', router.matchers.number())
-    router.delete('/rooms/:id', [AdminRoomsController, 'destroy']).where('id', router.matchers.number())
+    router
+      .delete('/rooms/:id', [AdminRoomsController, 'destroy'])
+      .where('id', router.matchers.number())
 
     router.post('/cinemas', [AdminCinemasController, 'store'])
 

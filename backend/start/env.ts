@@ -33,4 +33,6 @@ export default await Env.create(new URL('../', import.meta.url), {
   | Integración externa opcional (TMDB). La clave vive solo en el backend.
   */
   TMDB_API_KEY: Env.schema.string.optional(),
+  TMDB_LANGUAGE: Env.schema.string.optional(),
+  TMDB_REGION: Env.schema.string.optional(),
 })

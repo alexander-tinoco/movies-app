@@ -9,4 +9,7 @@ export default class Genre extends BaseModel {
 
   @column()
   declare slug: string
+
+  @column()
+  declare tmdbId: number | null
 }
