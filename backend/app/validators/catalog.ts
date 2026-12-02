@@ -36,9 +36,17 @@ export const createEventValidator = vine.compile(
     cinemaId: id().nullable().optional(),
     movieId: id().nullable().optional(),
     startsAt: vine.date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] }).afterOrEqual('today'),
-    endsAt: vine.date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] }).afterField('startsAt').nullable().optional(),
+    endsAt: vine
+      .date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] })
+      .afterField('startsAt')
+      .nullable()
+      .optional(),
     imageUrl: vine.string().url().maxLength(500).nullable().optional(),
-    artPalette: vine.string().regex(/^[a-z_]{2,40}$/).nullable().optional(),
+    artPalette: vine
+      .string()
+      .regex(/^[a-z_]{2,40}$/)
+      .nullable()
+      .optional(),
     capacity: vine.number().withoutDecimals().min(1).max(5000).nullable().optional(),
   })
 )
@@ -51,9 +59,16 @@ export const updateEventValidator = vine.compile(
     cinemaId: id().nullable().optional(),
     movieId: id().nullable().optional(),
     startsAt: vine.date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] }).optional(),
-    endsAt: vine.date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] }).nullable().optional(),
+    endsAt: vine
+      .date({ formats: ['YYYY-MM-DD HH:mm', 'iso8601'] })
+      .nullable()
+      .optional(),
     imageUrl: vine.string().url().maxLength(500).nullable().optional(),
-    artPalette: vine.string().regex(/^[a-z_]{2,40}$/).nullable().optional(),
+    artPalette: vine
+      .string()
+      .regex(/^[a-z_]{2,40}$/)
+      .nullable()
+      .optional(),
     capacity: vine.number().withoutDecimals().min(1).max(5000).nullable().optional(),
   })
 )
@@ -91,7 +106,10 @@ export const createRoomValidator = vine.compile(
     format: vine.enum(['2D', '3D', 'IMAX', 'VIP', '4DX'] as const),
     rowsCount: vine.number().withoutDecimals().min(1).max(26),
     seatsPerRow: vine.number().withoutDecimals().min(1).max(40),
-    accessibleSeats: vine.array(vine.string().regex(/^[A-Z]\d{1,2}$/)).maxLength(20).optional(),
+    accessibleSeats: vine
+      .array(vine.string().regex(/^[A-Z]\d{1,2}$/))
+      .maxLength(20)
+      .optional(),
   })
 )
 

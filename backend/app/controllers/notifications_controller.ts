@@ -6,10 +6,16 @@ export default class NotificationsController {
   /** GET /notifications/me */
   async index({ auth, request }: HttpContext) {
     const userId = auth.getUserOrFail().id
-    const q = Notification.query().where('user_id', userId).orderBy('created_at', 'desc').orderBy('id', 'desc')
+    const q = Notification.query()
+      .where('user_id', userId)
+      .orderBy('created_at', 'desc')
+      .orderBy('id', 'desc')
     if (request.input('unread') === 'true') q.whereNull('read_at')
     const rows = await q.limit(100)
-    const unread = await Notification.query().where('user_id', userId).whereNull('read_at').count('* as total')
+    const unread = await Notification.query()
+      .where('user_id', userId)
+      .whereNull('read_at')
+      .count('* as total')
     return { data: rows, meta: { unread: Number(unread[0].$extras.total) } }
   }
 

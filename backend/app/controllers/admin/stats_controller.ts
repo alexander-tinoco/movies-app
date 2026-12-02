@@ -10,7 +10,11 @@ export default class StatsController {
       db.from('users').where('role', 'user').count('* as n').first(),
       db.from('reservations').where('status', 'confirmed').count('* as n').first(),
       db.from('reservations').where('status', 'confirmed').sum('total as n').first(),
-      db.from('showtimes').where('starts_at', '>=', DateTime.utc().toSQL({ includeOffset: false })!).count('* as n').first(),
+      db
+        .from('showtimes')
+        .where('starts_at', '>=', DateTime.utc().toSQL({ includeOffset: false })!)
+        .count('* as n')
+        .first(),
       db.from('ticket_scans').groupBy('result').select('result').count('* as n'),
     ])
     const byDay = await db
@@ -20,7 +24,9 @@ export default class StatsController {
       .groupByRaw('DATE(created_at)')
       .select(db.raw('DATE(created_at) as day'))
       .count('* as n')
-    const dayMap = new Map(byDay.map((r) => [DateTime.fromJSDate(new Date(r.day)).toISODate(), Number(r.n)]))
+    const dayMap = new Map(
+      byDay.map((r) => [DateTime.fromJSDate(new Date(r.day)).toISODate(), Number(r.n)])
+    )
     const topMovies = await db
       .from('reservations')
       .join('showtimes', 'showtimes.id', 'reservations.showtime_id')

@@ -11,20 +11,32 @@ export default class ReviewsController {
     const data = await request.validateUsing(reviewValidator)
     const movie = await Movie.findOrFail(data.movieId)
     if (movie.status === 'upcoming') {
-      throw AppException.unprocessable('Aún no puedes reseñar una película sin estrenar.', 'NOT_RELEASED')
+      throw AppException.unprocessable(
+        'Aún no puedes reseñar una película sin estrenar.',
+        'NOT_RELEASED'
+      )
     }
     const userId = auth.getUserOrFail().id
     if (await Review.query().where({ userId, movieId: movie.id }).first()) {
-      throw AppException.conflict('Ya reseñaste esta película. Puedes editar tu reseña.', 'REVIEW_EXISTS')
+      throw AppException.conflict(
+        'Ya reseñaste esta película. Puedes editar tu reseña.',
+        'REVIEW_EXISTS'
+      )
     }
-    const review = await Review.create({ userId, movieId: movie.id, rating: data.rating, comment: data.comment })
+    const review = await Review.create({
+      userId,
+      movieId: movie.id,
+      rating: data.rating,
+      comment: data.comment,
+    })
     await recomputeRating(movie.id)
     return response.created({ data: review })
   }
 
   private async own(auth: HttpContext['auth'], id: number) {
     const review = await Review.findOrFail(id)
-    if (review.userId !== auth.getUserOrFail().id) throw AppException.forbidden('Solo puedes modificar tus reseñas.')
+    if (review.userId !== auth.getUserOrFail().id)
+      throw AppException.forbidden('Solo puedes modificar tus reseñas.')
     return review
   }
 

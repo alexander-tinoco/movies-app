@@ -66,7 +66,9 @@ export default class MoviesController {
       ...m,
       daysUntilRelease: Math.max(
         0,
-        Math.ceil(DateTime.fromISO(m.releaseDate, { zone: 'America/Mexico_City' }).diff(today, 'days').days)
+        Math.ceil(
+          DateTime.fromISO(m.releaseDate, { zone: 'America/Mexico_City' }).diff(today, 'days').days
+        )
       ),
     }))
     return json

@@ -33,10 +33,18 @@ const movieFields = {
   posterUrl: vine.string().url().maxLength(500).nullable().optional(),
   backdropUrl: vine.string().url().maxLength(500).nullable().optional(),
   trailerUrl: vine.string().url().maxLength(500).nullable().optional(),
-  artPalette: vine.string().regex(/^[a-z_]{2,40}$/).nullable().optional(),
+  artPalette: vine
+    .string()
+    .regex(/^[a-z_]{2,40}$/)
+    .nullable()
+    .optional(),
   popularity: vine.number().min(0).max(999999).optional(),
   status,
-  genreIds: vine.array(vine.number().positive().withoutDecimals()).minLength(1).maxLength(6).distinct(),
+  genreIds: vine
+    .array(vine.number().positive().withoutDecimals())
+    .minLength(1)
+    .maxLength(6)
+    .distinct(),
 }
 
 export const createMovieValidator = vine.compile(vine.object(movieFields))
@@ -51,10 +59,19 @@ export const updateMovieValidator = vine.compile(
     posterUrl: vine.string().url().maxLength(500).nullable().optional(),
     backdropUrl: vine.string().url().maxLength(500).nullable().optional(),
     trailerUrl: vine.string().url().maxLength(500).nullable().optional(),
-    artPalette: vine.string().regex(/^[a-z_]{2,40}$/).nullable().optional(),
+    artPalette: vine
+      .string()
+      .regex(/^[a-z_]{2,40}$/)
+      .nullable()
+      .optional(),
     popularity: vine.number().min(0).max(999999).optional(),
     status: status.optional(),
-    genreIds: vine.array(vine.number().positive().withoutDecimals()).minLength(1).maxLength(6).distinct().optional(),
+    genreIds: vine
+      .array(vine.number().positive().withoutDecimals())
+      .minLength(1)
+      .maxLength(6)
+      .distinct()
+      .optional(),
   })
 )
 

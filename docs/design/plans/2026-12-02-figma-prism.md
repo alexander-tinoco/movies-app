@@ -8,7 +8,7 @@
 
 **Tech Stack:** Figma MCP (use_figma Plugin API), fuente Inter, pósters de TMDB como marcador visual.
 
-**Spec:** `movies-app/documentation/design/2026-12-02-diseno-figma.md`
+**Spec:** `movies-app/docs/design/2026-12-02-diseno-figma.md`
 
 ## Global Constraints
 - Prohibido usar el logo o el nombre de Apple, o imágenes de sus productos.

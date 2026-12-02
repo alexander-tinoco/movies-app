@@ -16,7 +16,9 @@ export default class ShowtimesController {
   async index({ request }: HttpContext) {
     const f = await request.validateUsing(showtimeListValidator, { data: request.qs() })
     const q = Showtime.query()
-      .preload('movie', (m) => m.select('id', 'title', 'classification', 'duration_minutes', 'art_palette', 'poster_url'))
+      .preload('movie', (m) =>
+        m.select('id', 'title', 'classification', 'duration_minutes', 'art_palette', 'poster_url')
+      )
       .preload('room', (r) => r.preload('cinema'))
       .orderBy('starts_at', 'asc')
 
@@ -35,7 +37,12 @@ export default class ShowtimesController {
     const rows = await q.limit(200)
     const ids = rows.map((s) => s.id)
     const counts = ids.length
-      ? await db.from('reservation_seats').whereIn('showtime_id', ids).groupBy('showtime_id').select('showtime_id').count('* as taken')
+      ? await db
+          .from('reservation_seats')
+          .whereIn('showtime_id', ids)
+          .groupBy('showtime_id')
+          .select('showtime_id')
+          .count('* as taken')
       : []
     const taken = new Map(counts.map((c) => [Number(c.showtime_id), Number(c.taken)]))
     return {
@@ -63,7 +70,10 @@ export default class ShowtimesController {
   /** GET /showtimes/:id/seats — mapa de la sala con el estado de cada asiento. */
   async seats({ params }: HttpContext) {
     const s = await Showtime.query().where('id', params.id).preload('room').firstOrFail()
-    const seats = await Seat.query().where('room_id', s.roomId).orderBy('row_label').orderBy('number')
+    const seats = await Seat.query()
+      .where('room_id', s.roomId)
+      .orderBy('row_label')
+      .orderBy('number')
     const taken = new Set(await ReservationService.takenSeatIds(s.id))
     return {
       data: {

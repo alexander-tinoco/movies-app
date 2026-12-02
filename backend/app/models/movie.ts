@@ -8,6 +8,8 @@ import Showtime from '#models/showtime'
 export type MovieStatus = 'now_showing' | 'upcoming' | 'archived'
 export type Classification = 'AA' | 'A' | 'B' | 'B15' | 'C' | 'D'
 
+export type CastMember = { name: string; character: string | null; profileUrl: string | null }
+
 export default class Movie extends BaseModel {
   @column({ isPrimary: true })
   declare id: number
@@ -53,6 +55,32 @@ export default class Movie extends BaseModel {
 
   @column()
   declare status: MovieStatus
+
+  @column()
+  declare originalTitle: string | null
+
+  @column()
+  declare tagline: string | null
+
+  @column()
+  declare director: string | null
+
+  /** Reparto principal: [{ name, character, profileUrl }]. */
+  @column({
+    prepare: (v: unknown) => (v === null || v === undefined ? null : JSON.stringify(v)),
+    consume: (v: unknown) => (typeof v === 'string' ? JSON.parse(v) : v),
+  })
+  declare cast: CastMember[] | null
+
+  /** Calificación pública de TMDB (0–10); la de Prism es ratingAvg (1–5). */
+  @column({ consume: Number })
+  declare tmdbVote: number
+
+  @column()
+  declare tmdbVotes: number
+
+  @column.dateTime()
+  declare syncedAt: DateTime | null
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime

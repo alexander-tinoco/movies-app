@@ -3,9 +3,12 @@ import { asDemo } from '#tests/helpers'
 
 test.group('Auth', () => {
   test('registro crea usuario, preferencias y token', async ({ client, assert }) => {
-    const res = await client
-      .post('/auth/register')
-      .json({ fullName: 'Nueva Persona', email: 'NUEVA@prism.test', password: 'Segura123', genreIds: [1, 2] })
+    const res = await client.post('/auth/register').json({
+      fullName: 'Nueva Persona',
+      email: 'NUEVA@prism.test',
+      password: 'Segura123',
+      genreIds: [1, 2],
+    })
     res.assertStatus(201)
     assert.match(res.body().token, /^prs_/)
     assert.equal(res.body().user.email, 'nueva@prism.test')
@@ -25,7 +28,9 @@ test.group('Auth', () => {
   })
 
   test('login incorrecto → 401', async ({ client }) => {
-    const res = await client.post('/auth/login').json({ email: 'demo@prism.test', password: 'Mala1234' })
+    const res = await client
+      .post('/auth/login')
+      .json({ email: 'demo@prism.test', password: 'Mala1234' })
     res.assertStatus(401)
     res.assertBodyContains({ error: { code: 'INVALID_CREDENTIALS' } })
   })

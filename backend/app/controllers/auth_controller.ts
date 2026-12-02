@@ -16,7 +16,10 @@ export default class AuthController {
       await UserPreference.create({ userId: u.id }, { client: trx })
       if (data.genreIds?.length) {
         const valid = await trx.from('genres').whereIn('id', data.genreIds).select('id')
-        await u.related('favoriteGenres').attach(valid.map((g) => g.id), trx)
+        await u.related('favoriteGenres').attach(
+          valid.map((g) => g.id),
+          trx
+        )
       }
       return u
     })

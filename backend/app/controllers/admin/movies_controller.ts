@@ -2,15 +2,16 @@ import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 import db from '@adonisjs/lucid/services/db'
 import Movie from '#models/movie'
-import Genre from '#models/genre'
 import AppException from '#exceptions/app_exception'
 import { createMovieValidator, tmdbImportValidator, updateMovieValidator } from '#validators/movie'
 import NotificationService from '#services/notification_service'
 import TmdbService from '#services/tmdb_service'
+import TmdbSyncService from '#services/tmdb_sync_service'
 
 async function validGenreIds(ids: number[]) {
   const rows = await db.from('genres').whereIn('id', ids).select('id')
-  if (rows.length !== ids.length) throw AppException.unprocessable('Algún género no existe.', 'INVALID_GENRE')
+  if (rows.length !== ids.length)
+    throw AppException.unprocessable('Algún género no existe.', 'INVALID_GENRE')
   return ids
 }
 
@@ -80,30 +81,44 @@ export default class AdminMoviesController {
     return response.noContent()
   }
 
-  /** POST /admin/movies/import-tmdb — importa una película desde TMDB (opcional). */
+  /** POST /admin/movies/import-tmdb — importa (o actualiza) una película por su id de TMDB. */
   async importTmdb({ request, response }: HttpContext) {
     const { tmdbId } = await request.validateUsing(tmdbImportValidator)
-    if (await Movie.findBy('tmdb_id', tmdbId)) {
-      throw AppException.conflict('Esa película ya fue importada.', 'ALREADY_IMPORTED')
-    }
-    const t = await TmdbService.movie(tmdbId)
-    const release = DateTime.fromISO(t.releaseDate)
-    const genres = await Genre.query().whereIn('name', t.genreNames)
-    const movie = await Movie.create({
-      tmdbId: t.tmdbId,
-      title: t.title,
-      synopsis: t.synopsis,
-      classification: 'B',
-      durationMinutes: t.durationMinutes,
-      releaseDate: release,
-      posterUrl: t.posterUrl,
-      backdropUrl: t.backdropUrl,
-      trailerUrl: t.trailerUrl,
-      popularity: t.popularity,
-      status: release > DateTime.now() ? 'upcoming' : 'now_showing',
-    })
-    if (genres.length) await movie.related('genres').attach(genres.map((g) => g.id))
+    const { isNew, movie } = await TmdbSyncService.importOne(tmdbId)
     await movie.load('genres')
-    return response.created({ data: movie })
+    return response.status(isNew ? 201 : 200).send({ data: movie, created: isNew })
+  }
+
+  /** GET /admin/tmdb/search?q= — busca en TMDB para elegir qué importar. */
+  async searchTmdb({ request }: HttpContext) {
+    const q = String(request.input('q', '')).trim()
+    if (q.length < 2)
+      throw AppException.unprocessable('Escribe al menos 2 caracteres.', 'VALIDATION_ERROR')
+    const res = await TmdbService.search(q)
+    const imported = new Set(
+      (
+        await Movie.query()
+          .whereIn(
+            'tmdb_id',
+            res.results.map((r) => r.id)
+          )
+          .select('tmdb_id')
+      ).map((m) => m.tmdbId)
+    )
+    return {
+      data: res.results.slice(0, 20).map((r: any) => ({
+        tmdbId: r.id,
+        title: r.title,
+        releaseDate: r.release_date || null,
+        posterUrl: TmdbService.img(r.poster_path, 'w185'),
+        imported: imported.has(r.id),
+      })),
+    }
+  }
+
+  /** POST /admin/tmdb/sync — sincroniza cartelera y estrenos con TMDB. */
+  async syncTmdb({ request }: HttpContext) {
+    const pages = Math.min(Math.max(Number(request.input('pages', 2)) || 2, 1), 5)
+    return { data: await TmdbSyncService.run({ pages, notify: true }) }
   }
 }

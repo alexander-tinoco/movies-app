@@ -4,7 +4,11 @@ import Cinema from '#models/cinema'
 export default class CinemasController {
   /** GET /cinemas — cines con ubicación simulada y sus salas. */
   async index() {
-    return { data: await Cinema.query().preload('rooms', (r) => r.orderBy('name')).orderBy('name') }
+    return {
+      data: await Cinema.query()
+        .preload('rooms', (r) => r.orderBy('name'))
+        .orderBy('name'),
+    }
   }
 
   /** GET /cinemas/:id */

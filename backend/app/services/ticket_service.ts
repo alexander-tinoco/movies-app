@@ -62,7 +62,10 @@ export default class TicketService {
     let ticket: Ticket | null = null
 
     if (parsed) {
-      ticket = await Ticket.query().where('id', parsed.ticketId).where('nonce', parsed.nonce).first()
+      ticket = await Ticket.query()
+        .where('id', parsed.ticketId)
+        .where('nonce', parsed.nonce)
+        .first()
       if (ticket) {
         const affected = await db
           .from('tickets')

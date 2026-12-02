@@ -15,6 +15,8 @@ const cinemaValidator = vine.compile(
 export default class AdminCinemasController {
   /** POST /admin/cinemas */
   async store({ request, response }: HttpContext) {
-    return response.created({ data: await Cinema.create(await request.validateUsing(cinemaValidator)) })
+    return response.created({
+      data: await Cinema.create(await request.validateUsing(cinemaValidator)),
+    })
   }
 }

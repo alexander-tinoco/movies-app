@@ -3,7 +3,7 @@
 ## Arquitectura general
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph App["App Flutter (Android / iOS / Web)"]
         UI[Pantallas] --> ST[AppState · Provider]
         ST --> API[Cliente HTTP · Bearer token]
@@ -18,11 +18,38 @@ flowchart LR
         S --> M
     end
     M --> DB[(MySQL 8)]
-    S -. opcional .-> TMDB[(TMDB API)]
+    S -- "HTTPS · api_key / Bearer v4" --> TMDB[(TMDB API v3)]
+    CLI["node ace tmdb:sync"] --> S
 ```
 
-- La app nunca habla con la base de datos ni con TMDB directamente; la llave de TMDB vive solo en `backend/.env`.
+- La app nunca habla con la base de datos ni con TMDB directamente; la llave de TMDB vive solo en `backend/.env`. Las imágenes sí se cargan desde el CDN público `image.tmdb.org`, que no requiere llave.
 - Cada capa tiene una responsabilidad: los **validadores** rechazan datos inválidos (422), los **middlewares** controlan el acceso (401 o 403), los **servicios** concentran las reglas de negocio con transacciones, y los **controladores** solo coordinan.
+
+## Sincronización con TMDB
+
+```mermaid
+sequenceDiagram
+    participant C as Admin / CLI
+    participant S as TmdbSyncService
+    participant T as TMDB API
+    participant D as MySQL
+    C->>S: POST /admin/tmdb/sync o node ace tmdb:sync
+    S->>T: GET /genre/movie/list (es-MX)
+    S->>D: upsert genres por tmdb_id
+    S->>T: GET /movie/now_playing y /movie/upcoming (región MX, N páginas)
+    loop lotes de 5
+        S->>T: GET /movie/{id}?append_to_response=videos,release_dates,credits
+        S->>D: upsert movie (sinopsis, póster, backdrop, clasificación MX, tráiler, director, reparto)
+    end
+    S->>D: archiva películas que ya no están en cartelera
+    S->>D: borra funciones futuras sin reservas de películas archivadas
+    S->>D: rellena 7 días de funciones (4 horarios por sala)
+    S-->>C: resumen {nowShowing, upcoming, created, updated, archived, showtimesCreated}
+```
+
+- La clasificación se toma de `release_dates` para MX; si no existe, se traduce la de EE. UU. (G→AA, PG→A, PG-13→B, R→B15, NC-17→C).
+- El tráiler preferido es un *Trailer* de YouTube en español; si no hay, cualquier *Trailer* y al final un *Teaser*.
+- Ante un 429 el cliente reintenta hasta 3 veces; sin llave la API responde 503 `TMDB_DISABLED` y el seeder usa un catálogo ficticio.
 
 ## Flujo de reserva sin doble venta
 
@@ -37,7 +64,7 @@ sequenceDiagram
     A-->>F: mapa (libre / ocupado / accesible)
     U->>F: Confirmar
     F->>A: POST /reservations {showtimeId, seatIds}
-    A->>D: BEGIN; SELECT showtime FOR UPDATE
+    A->>D: BEGIN · SELECT showtime FOR UPDATE
     A->>D: ¿asientos ya en reservation_seats?
     alt alguno ocupado
         A-->>F: 409 SEATS_TAKEN {seatIds}
