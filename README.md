@@ -2,7 +2,18 @@
 
 A full-stack cinema app: a **Flutter** client for Android, iOS and the web, a **REST API built with AdonisJS 6**, and a **MySQL 8** database. The movie catalog, posters, trailers, cast and release dates come from **[The Movie Database (TMDB)](https://www.themoviedb.org/)**. Users browse what's showing, count down to upcoming releases, pick seats on a live seat map, and get a signed **QR ticket shaped like a wallet pass**. Staff scan that ticket at the door, and a ticket can only be used once.
 
-It's the final project for Unit III of *Desarrollo para Dispositivos Inteligentes* at the Universidad Tecnológica de Durango (UTD). The app's interface is in Spanish (es-MX).
+It's the final project (Third Partial) of *Development for Smart Devices*, group 10°A BIS, at the Universidad Tecnológica de Durango (UTD), taught by Eng. Luis Ángel Martínez Vargas. The app's interface is in Spanish (es-MX).
+
+## Team
+
+| Member | GitHub | Main areas |
+|---|---|---|
+| Alexander Tinoco Sanchez | [@alexander-tinoco](https://github.com/alexander-tinoco) | Team lead, backend architecture, TMDB integration, CI |
+| Jose Luis Guzman Perez | | Flutter screens and navigation |
+| Ricardo Rodriguez Alarcon | | Database design, migrations and seeders |
+| Bruno Sebastian Diaz Galvan | | Testing, documentation and PLUS 02 demo |
+
+Each member's work is visible in the commit history and in the feature branches (`feature/*`, `docs/*`).
 
 ## Project status
 
@@ -231,6 +242,8 @@ cd backend && npm test        # 39 functional tests against prism_test
 cd frontend && flutter test
 ```
 
+The full test report, with every case, its expected result and the manual end-to-end checks, is in [`docs/testing.md`](docs/testing.md) and as a PDF in [`docs/pdf/06-testing-report.pdf`](docs/pdf/06-testing-report.pdf).
+
 The backend suite covers sign-up and login, protected routes (401) and admin routes (403), catalog filters, favorites, reviews, the double-booking race, ticket validation (valid, already used, tampered, voided), and the TMDB sync with a fake TMDB client (mapping, rating fallback, idempotency, archiving, import, search and the 503 without a key).
 
 ## PLUS 02: QR ticket
@@ -255,4 +268,4 @@ This product uses the TMDB API but is not endorsed or certified by TMDB. Movie d
 
 ## License
 
-[MIT](LICENSE) © 2026 Alexander Tinoco
+[MIT](LICENSE) © 2026 Alexander Tinoco Sanchez, Jose Luis Guzman Perez, Ricardo Rodriguez Alarcon and Bruno Sebastian Diaz Galvan

@@ -4,7 +4,8 @@
   "description": "Builds the APA-formatted PDFs in docs/pdf from the Markdown in docs/",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "report": "node build-report.mjs"
   },
   "dependencies": {
     "marked": "15.0.12",
